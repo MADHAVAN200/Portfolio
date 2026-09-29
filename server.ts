@@ -223,8 +223,62 @@ function getGeminiClient(): GoogleGenAI | null {
 const app = express();
 app.use(express.json());
 
-// Serve static assets from public/ folder (enables HTTP 206 Partial Content range requests for video streaming)
-app.use("/projects", express.static(path.join(process.cwd(), "public", "projects")));
+// Serve static assets from public/ folder
+// ── Custom video streaming route with Range request support (required for iOS Safari / mobile browsers) ──
+app.get("/projects/:project/:file", (req, res) => {
+  const { project, file } = req.params;
+  const filePath = path.join(process.cwd(), "public", "projects", project, file);
+
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).send("Not found");
+  }
+
+  const stat = fs.statSync(filePath);
+  const fileSize = stat.size;
+  const ext = path.extname(file).toLowerCase();
+  const mimeTypes: Record<string, string> = {
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".ogg": "video/ogg",
+    ".mov": "video/quicktime",
+    ".m4v": "video/x-m4v",
+  };
+  const contentType = mimeTypes[ext] || "application/octet-stream";
+
+  const rangeHeader = req.headers["range"];
+  if (rangeHeader) {
+    // Parse Range: bytes=start-end
+    const parts = rangeHeader.replace(/bytes=/, "").split("-");
+    const start = parseInt(parts[0], 10);
+    const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+    const chunkSize = end - start + 1;
+
+    if (start >= fileSize || end >= fileSize) {
+      res.status(416).setHeader("Content-Range", `bytes */${fileSize}`).end();
+      return;
+    }
+
+    const fileStream = fs.createReadStream(filePath, { start, end });
+    res.writeHead(206, {
+      "Content-Range": `bytes ${start}-${end}/${fileSize}`,
+      "Accept-Ranges": "bytes",
+      "Content-Length": chunkSize,
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=86400",
+    });
+    fileStream.pipe(res);
+  } else {
+    // No Range header — serve the full file
+    res.writeHead(200, {
+      "Content-Length": fileSize,
+      "Content-Type": contentType,
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "public, max-age=86400",
+    });
+    fs.createReadStream(filePath).pipe(res);
+  }
+});
+
 app.use(express.static(path.join(process.cwd(), "public")));
 
 // Export app for serverless environments (like Vercel)

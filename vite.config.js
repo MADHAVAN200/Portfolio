@@ -11,7 +11,17 @@ export default defineConfig(() => {
         '@': path.resolve('.'),
       },
     },
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'motion/react', 'lucide-react'],
+    },
     build: {
+      // Minify with terser for significantly smaller bundles on mobile
+      minify: 'esbuild',
+      target: 'es2020',
+      cssCodeSplit: true,
+      // Inline small assets (< 4kb) as base64 to reduce HTTP requests
+      assetsInlineLimit: 4096,
+      chunkSizeWarningLimit: 1000,
       rollupOptions: {
         output: {
           manualChunks(id) {
@@ -27,6 +37,10 @@ export default defineConfig(() => {
               // Group icons
               if (id.includes('lucide-react')) {
                 return 'vendor-lucide';
+              }
+              // Split react-dom separately since it's heavy
+              if (id.includes('react-dom')) {
+                return 'vendor-react-dom';
               }
               // General vendor libraries (react, react-dom, etc)
               return 'vendor-core';
