@@ -18,8 +18,30 @@ html, body, #root, button, input, select, textarea, p, span, h1, h2, h3, h4, h5,
   font-family: "Poppins", sans-serif !important;
 }
 
-body {
+html {
+  width: 100%;
+  max-width: 100%;
   overflow-x: hidden;
+  position: relative;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  /* Improve scrolling performance on mobile & ensure horizontal gestures never get stuck */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  position: relative;
 }
 
 /* Smooth Native View Transitions for Zero-Lag Theme Toggle */
@@ -143,3 +165,62 @@ body {
   will-change: transform;
   contain: layout paint;
 }
+
+/* ── Mobile Performance: Ensure GPU-accelerated smooth 60fps rendering without jank ── */
+@media (max-width: 767px) {
+  /* Retain smooth hardware-accelerated orbit rotation on mobile */
+  .animate-orbit-spin-24,
+  .animate-orbit-spin-36-rev,
+  .animate-orbit-spin-52,
+  .animate-orbit-spin-70-rev,
+  .animate-orbit-spin-95,
+  .animate-orbit-spin-130 {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Optimize backdrop blur intensity on mobile for 60fps composite */
+  .glass-panel {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* ── Respect user's motion preference ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-orbit-spin-24,
+  .animate-orbit-spin-36-rev,
+  .animate-orbit-spin-52,
+  .animate-orbit-spin-70-rev,
+  .animate-orbit-spin-95,
+  .animate-orbit-spin-130,
+  .animate-pulse-slow,
+  .animate-float,
+  .animate-pulse {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* ── Content visibility for off-screen sections (improves initial render time) ── */
+.section-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 800px;
+}
+
+/* ── Video optimization: ensure hardware acceleration for video elements ── */
+video {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+

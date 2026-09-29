@@ -18,7 +18,7 @@ const SkeletonLoader = ({ theme }: SkeletonLoaderProps) => {
 
   return (
     <div
-      className={`min-h-screen flex flex-col items-center justify-center overflow-hidden relative select-none transition-colors duration-300 ${
+      className={`min-h-screen w-full max-w-full flex flex-col items-center justify-center overflow-hidden relative select-none transition-colors duration-300 ${
         isDark ? "bg-[#050505] text-white" : "bg-[#fafafa] text-gray-900"
       }`}
       style={{ fontFamily: "'Poppins', sans-serif" }}
