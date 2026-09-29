@@ -44,74 +44,6 @@ import GithubOverview from "./GithubOverview";
 import SkillsGrid from "./SkillsGrid";
 import ProjectAutomatorPopup from "./ProjectAutomatorPopup";
 
-function MobileProjectVideoThumb({ src }: { src: string }) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    // Lazy: only load video src when it enters viewport
-    const lazyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            lazyObserver.disconnect();
-          }
-        });
-      },
-      { rootMargin: "200px 0px", threshold: 0.01 }
-    );
-
-    lazyObserver.observe(el);
-    return () => lazyObserver.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid || !isVisible || !src) return;
-
-    const playObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-          }
-        });
-      },
-      { rootMargin: "0px", threshold: 0.05 }
-    );
-
-    playObserver.observe(vid);
-    return () => playObserver.disconnect();
-  }, [isVisible, src]);
-
-  return (
-    <div ref={containerRef} className="w-full h-full relative bg-zinc-950 flex items-center justify-center">
-      {src ? (
-        <video
-          ref={videoRef}
-          src={isVisible ? src : undefined}
-          muted
-          loop
-          playsInline
-          preload="none"
-          className="w-full h-full object-cover"
-        />
-      ) : (
-        <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/70">
-          <Play className="w-3.5 h-3.5 fill-current ml-0.5 text-white" />
-        </div>
-      )}
-    </div>
-  );
-}
-
 const resumeUrl = (import.meta.env?.VITE_RESUME_URL) || "/resume.pdf";
 
 // ─── Animation Helpers ────────────────────────────────────────────────────────
@@ -797,18 +729,6 @@ Phone: ${personalDetails.phoneNumbers.join(" / ")}
                 className="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 shadow-sm flex flex-col justify-between gap-3 cursor-pointer select-none"
               >
                 <div>
-                  {/* Clean Running Video Thumbnail */}
-                  <div
-                    onClick={() => setSelectedProjectSlug(p.slug)}
-                    className="relative aspect-video rounded-lg overflow-hidden bg-black border border-gray-200/70 dark:border-zinc-800 cursor-pointer group/thumb shadow-xs mb-2.5"
-                  >
-                    {p.video ? (
-                      <MobileProjectVideoThumb src={p.video} />
-                    ) : (
-                      <div className="w-full h-full bg-zinc-900" />
-                    )}
-                  </div>
-
                   <h3 className="text-[10.5px] font-semibold text-gray-900 dark:text-white leading-snug">{p.title}</h3>
                   <p className="text-[8px] text-gray-600 dark:text-gray-400 leading-relaxed mt-1.5 font-normal">{p.description}</p>
                   {p.stats && (

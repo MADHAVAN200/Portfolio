@@ -83,68 +83,6 @@ function CardStagger({ children, className = "" }: { children: React.ReactNode; 
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-// --- Tablet Video Thumbnail --------------------------------------------------
-function TabletVideoThumb({ src }: { src: string }) {
-  const containerRef = React.useRef<HTMLDivElement | null>(null);
-  const videoRef = React.useRef<HTMLVideoElement | null>(null);
-  const [isVisible, setIsVisible] = React.useState(false);
-
-  React.useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    // Lazy: only assign src when container enters viewport
-    const lazyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            lazyObserver.disconnect();
-          }
-        });
-      },
-      { rootMargin: "200px 0px", threshold: 0.01 }
-    );
-    lazyObserver.observe(el);
-    return () => lazyObserver.disconnect();
-  }, []);
-
-  React.useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid || !isVisible) return;
-
-    const playObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    playObserver.observe(vid);
-    return () => playObserver.disconnect();
-  }, [isVisible]);
-
-  return (
-    <div ref={containerRef} className="w-full h-full">
-      <video
-        key={isVisible ? src : "placeholder"}
-        ref={videoRef}
-        src={isVisible ? src : undefined}
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="w-full h-full object-cover"
-      />
-    </div>
-  );
-}
-
 interface TabletViewProps {
   theme: "light" | "dark";
   toggleTheme: () => void;
@@ -743,18 +681,6 @@ Phone: ${personalDetails.phoneNumbers.join(" / ")}
                     }`}
                 >
                   <div>
-                    {/* Clean Running Video Thumbnail Banner */}
-                    <div
-                      onClick={() => setSelectedProjectSlug(p.slug)}
-                      className="relative aspect-video rounded-lg overflow-hidden bg-black border border-gray-200/70 dark:border-zinc-800 cursor-pointer group/thumb shadow-xs mb-3"
-                    >
-                      {p.video ? (
-                        <TabletVideoThumb src={p.video} />
-                      ) : (
-                        <div className="w-full h-full bg-zinc-900" />
-                      )}
-                    </div>
-
                     <h3 className="text-sm font-semibold text-gray-950 dark:text-white leading-snug">{p.title}</h3>
                     <p className="text-[10px] text-gray-500 dark:text-gray-400 leading-relaxed mt-1.5 font-normal">{p.description}</p>
                     {p.stats && (

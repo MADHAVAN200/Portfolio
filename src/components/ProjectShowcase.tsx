@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { projects, ProjectItem } from "../data";
 import ProjectAutomatorPopup from "./ProjectAutomatorPopup";
 import {
@@ -14,88 +14,6 @@ import {
   AlertTriangle
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-
-function ProjectVideoBanner({
-  video,
-  title,
-  onClick,
-}: {
-  video?: string;
-  title: string;
-  onClick: () => void;
-}) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    // Lazy: only reveal video src when container enters viewport
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.disconnect(); // once loaded, stop observing
-          }
-        });
-      },
-      { rootMargin: "200px 0px", threshold: 0.01 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid || !isVisible || !video) return;
-
-    const playObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-          }
-        });
-      },
-      { rootMargin: "0px", threshold: 0.05 }
-    );
-
-    playObserver.observe(vid);
-    return () => playObserver.disconnect();
-  }, [isVisible, video]);
-
-  return (
-    <div
-      ref={containerRef}
-      onClick={onClick}
-      className="relative w-full aspect-video bg-zinc-950 overflow-hidden cursor-pointer group/thumb border-b border-gray-100/80 dark:border-zinc-800"
-    >
-      {video ? (
-        <video
-          ref={videoRef}
-          src={isVisible ? video : undefined}
-          muted
-          loop
-          playsInline
-          preload="none"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/thumb:scale-103"
-        />
-      ) : (
-        <div className="w-full h-full flex items-center justify-center bg-zinc-900/60">
-          <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-xs flex items-center justify-center text-white/80 group-hover/thumb:scale-110 group-hover/thumb:bg-blue-600 transition-all shadow-md">
-            <Play className="w-4 h-4 fill-current ml-0.5 text-white" />
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function ProjectShowcase() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
@@ -257,15 +175,8 @@ export default function ProjectShowcase() {
                 className={`group flex flex-col bg-white dark:bg-[#0c0c10] border border-gray-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer select-none ${isSingle ? "col-span-1 md:col-span-2" : ""
                   }`}
               >
-                {/* Top: Clean Running Video Thumbnail (Pure video, no overlays) */}
-                <ProjectVideoBanner
-                  video={project.video}
-                  title={project.title}
-                  onClick={() => openProjectDetails(project.slug)}
-                />
-
-                {/* Bottom: Card Body & Details */}
-                <div className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col justify-between space-y-3 sm:space-y-4">
+                {/* Card Body & Details */}
+                <div className="p-5 sm:p-6 md:p-7 flex-1 flex flex-col justify-between space-y-3.5 sm:space-y-4">
                   <div className="space-y-1.5 sm:space-y-2">
                     <h3
                       className="text-base sm:text-lg lg:text-xl font-semibold text-gray-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors font-display leading-snug"
