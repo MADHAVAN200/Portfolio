@@ -47,48 +47,60 @@ import ProjectAutomatorPopup from "./ProjectAutomatorPopup";
 function MobileProjectVideoThumb({ src }: { src: string }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
-    const vid = videoRef.current;
-    if (!el || !vid) return;
+    if (!el) return;
 
-    const handleCanPlay = () => {
-      vid.play().catch(() => { });
-    };
-    vid.addEventListener("canplay", handleCanPlay);
-
-    const observer = new IntersectionObserver(
+    // Lazy: only load video src when it enters viewport
+    const lazyObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            vid.play().catch(() => { });
+            setIsVisible(true);
+            lazyObserver.disconnect();
+          }
+        });
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 }
+    );
+
+    lazyObserver.observe(el);
+    return () => lazyObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || !isVisible || !src) return;
+
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            vid.play().catch(() => {});
           } else {
             vid.pause();
           }
         });
       },
-      { rootMargin: "200px 0px", threshold: 0.05 }
+      { rootMargin: "0px", threshold: 0.05 }
     );
 
-    observer.observe(el);
-    return () => {
-      vid.removeEventListener("canplay", handleCanPlay);
-      observer.disconnect();
-    };
-  }, [src]);
+    playObserver.observe(vid);
+    return () => playObserver.disconnect();
+  }, [isVisible, src]);
 
   return (
     <div ref={containerRef} className="w-full h-full relative bg-zinc-950 flex items-center justify-center">
       {src ? (
         <video
           ref={videoRef}
-          src={src}
-          autoPlay
+          src={isVisible ? src : undefined}
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           className="w-full h-full object-cover"
         />
       ) : (
@@ -311,19 +323,9 @@ Phone: ${personalDetails.phoneNumbers.join(" / ")}
           : "py-3 px-4 bg-transparent"
         }`}>
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <button
-            onClick={() => { scrollToElement("hero"); setIsMenuOpen(false); }}
-            className="flex items-center font-display font-bold text-gray-900 dark:text-white group"
-            aria-label="Home"
-          >
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-              <Code2 className="w-3.5 h-3.5" />
-            </div>
-          </button>
 
           {/* Right controls */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 ml-auto">
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300 transition-colors"
@@ -1128,9 +1130,15 @@ Phone: ${personalDetails.phoneNumbers.join(" / ")}
                         whileTap={{ scale: 0.97 }}
                         type="submit"
                         disabled={isSubmittingContact}
-                        className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg disabled:opacity-50 cursor-pointer shadow-sm transition-colors"
+                        className="w-full max-w-full box-border py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg disabled:opacity-50 cursor-pointer shadow-sm transition-colors flex items-center justify-center gap-2"
                       >
-                        {isSubmittingContact ? "Sending..." : "Send Message"}
+                        {isSubmittingContact ? (
+                          <span>Sending...</span>
+                        ) : (
+                          <>
+                            <Send className="w-3.5 h-3.5" /> Send
+                          </>
+                        )}
                       </motion.button>
                     </form>
                   )}

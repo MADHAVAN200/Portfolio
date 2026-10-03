@@ -1,14 +1,9 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Navbar from "./Navbar";
 import CosmicPlanetaryHero from "./CosmicPlanetaryHero";
 import AboutAndEducation from "./AboutAndEducation";
-import ExperienceShowcase from "./ExperienceShowcase";
 import ProjectShowcase from "./ProjectShowcase";
-import SkillsGrid from "./SkillsGrid";
-import GithubOverview from "./GithubOverview";
-import LeadershipSection from "./LeadershipSection";
-import ContactSection from "./ContactSection";
 import { profile } from "../data";
 import {
   ArrowDown,
@@ -18,6 +13,21 @@ import {
   Linkedin,
   Mail
 } from "lucide-react";
+
+// Lazy-load heavy below-fold sections to reduce initial JS parse cost on mobile
+const ExperienceShowcase = React.lazy(() => import("./ExperienceShowcase"));
+const SkillsGrid = React.lazy(() => import("./SkillsGrid"));
+const GithubOverview = React.lazy(() => import("./GithubOverview"));
+const LeadershipSection = React.lazy(() => import("./LeadershipSection"));
+const ContactSection = React.lazy(() => import("./ContactSection"));
+
+// Minimal inline fallback to avoid layout shift during lazy load
+const SectionFallback = () => (
+  <div className="py-16 flex items-center justify-center">
+    <div className="w-6 h-6 rounded-full border-2 border-blue-500/30 border-t-blue-500 animate-spin" />
+  </div>
+);
+
 
 interface DesktopViewProps {
   theme: "light" | "dark";
@@ -33,10 +43,12 @@ export default function DesktopView({
   showScrollTop = false
 }: DesktopViewProps) {
   return (
-    <div className="min-h-screen text-gray-800 dark:text-gray-200 dark:bg-[#050505] bg-[#fafafa] selection:bg-blue-500 selection:text-white">
-      {/* 500px abstract background glass orb blur */}
-      <div className="absolute top-0 left-1/4 -translate-y-24 w-[600px] h-[600px] bg-blue-600/[0.04] dark:bg-blue-500/[0.05] rounded-full blur-[140px] pointer-events-none animate-pulse-slow transform-gpu" />
-      <div className="absolute top-[800px] right-0 w-[500px] h-[500px] bg-indigo-600/[0.03] dark:bg-indigo-500/[0.04] rounded-full blur-[120px] pointer-events-none transform-gpu" />
+    <div className="relative w-full max-w-full min-h-screen text-gray-800 dark:text-gray-200 dark:bg-[#050505] bg-[#fafafa] selection:bg-blue-500 selection:text-white">
+      {/* 500px abstract background glass orb blur wrapped in clipped container */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 -translate-y-24 w-[600px] h-[600px] bg-blue-600/[0.04] dark:bg-blue-500/[0.05] rounded-full blur-[140px] pointer-events-none animate-pulse-slow transform-gpu" />
+        <div className="absolute top-[800px] right-0 w-[500px] h-[500px] bg-indigo-600/[0.03] dark:bg-indigo-500/[0.04] rounded-full blur-[120px] pointer-events-none transform-gpu" />
+      </div>
 
       {/* Corporate Glass Header */}
       <Navbar theme={theme} toggleTheme={toggleTheme} />
@@ -45,26 +57,28 @@ export default function DesktopView({
       <CosmicPlanetaryHero scrollToElement={scrollToElement} />
 
       {/* CORE INTEGRATION PANELS */}
-      <main>
+      <main className="relative w-full max-w-full">
         {/* 2. ABOUT ME, 3. EDUCATION, and 7. ACHIEVEMENTS */}
         <AboutAndEducation />
 
         {/* 4. EXPERIENCE SECTION */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="transform-gpu"
-        >
-          <ExperienceShowcase />
-        </motion.div>
+        <Suspense fallback={<SectionFallback />}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-30px" }}
+            transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="transform-gpu"
+          >
+            <ExperienceShowcase />
+          </motion.div>
+        </Suspense>
 
         {/* 5. PROJECTS SECTION */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: "-30px" }}
           transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="transform-gpu"
         >
@@ -72,53 +86,65 @@ export default function DesktopView({
         </motion.div>
 
         {/* 6. TECH STACK / SKILLS GRID SECTION */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="transform-gpu"
-        >
-          <SkillsGrid />
-        </motion.div>
+        <Suspense fallback={<SectionFallback />}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-30px" }}
+            transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="transform-gpu"
+          >
+            <SkillsGrid />
+          </motion.div>
+        </Suspense>
 
         {/* GITHUB & OPEN SOURCE ANALYTICS (Merged immediately after SkillsGrid) */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10px" }}
-          transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="transform-gpu"
-        >
-          <GithubOverview />
-        </motion.div>
+        <Suspense fallback={<SectionFallback />}>
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-20px" }}
+            transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="transform-gpu"
+          >
+            <GithubOverview />
+          </motion.div>
+        </Suspense>
 
         {/* 8. LEADERSHIP & RESPONSIBILITIES */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="transform-gpu"
-        >
-          <LeadershipSection />
-        </motion.div>
+        <Suspense fallback={<SectionFallback />}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-30px" }}
+            transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="transform-gpu"
+          >
+            <LeadershipSection />
+          </motion.div>
+        </Suspense>
 
         {/* 10. CONTACT SECTION & RESUME DOSSIER */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="transform-gpu"
-        >
-          <ContactSection />
-        </motion.div>
+        <Suspense fallback={<SectionFallback />}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-30px" }}
+            transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="transform-gpu"
+          >
+            <ContactSection />
+          </motion.div>
+        </Suspense>
       </main>
 
       {/* FOOTER BLOCK OF THE SITE */}
-      <footer className="bg-white dark:bg-[#030303] border-t border-gray-200/50 dark:border-zinc-900 py-10 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer className="relative overflow-hidden bg-white dark:bg-[#030303] border-t border-gray-200/50 dark:border-zinc-900 py-8 sm:py-10 md:py-12 transition-colors duration-300">
+        {/* Subtle ambient mesh glow & micro-dot canvas */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.1),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.12),transparent_70%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:24px_24px] opacity-25 dark:opacity-45 pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             {/* Design summary credits */}
             <div className="text-center md:text-left space-y-1.5 md:max-w-md">

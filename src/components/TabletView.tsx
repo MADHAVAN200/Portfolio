@@ -85,37 +85,63 @@ function CardStagger({ children, className = "" }: { children: React.ReactNode; 
 // ─── Types ────────────────────────────────────────────────────────────────────
 // --- Tablet Video Thumbnail --------------------------------------------------
 function TabletVideoThumb({ src }: { src: string }) {
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
   const videoRef = React.useRef<HTMLVideoElement | null>(null);
+  const [isVisible, setIsVisible] = React.useState(false);
+
   React.useEffect(() => {
-    const el = videoRef.current;
+    const el = containerRef.current;
     if (!el) return;
-    el.load();
-    const observer = new IntersectionObserver(
+
+    // Lazy: only assign src when container enters viewport
+    const lazyObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            el.play().catch(() => { });
+            setIsVisible(true);
+            lazyObserver.disconnect();
+          }
+        });
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 }
+    );
+    lazyObserver.observe(el);
+    return () => lazyObserver.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || !isVisible) return;
+
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            vid.play().catch(() => {});
           } else {
-            el.pause();
+            vid.pause();
           }
         });
       },
       { threshold: 0.15 }
     );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [src]);
+    playObserver.observe(vid);
+    return () => playObserver.disconnect();
+  }, [isVisible]);
+
   return (
-    <video
-      key={src}
-      ref={videoRef}
-      src={src}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      className="w-full h-full object-cover"
-    />
+    <div ref={containerRef} className="w-full h-full">
+      <video
+        key={isVisible ? src : "placeholder"}
+        ref={videoRef}
+        src={isVisible ? src : undefined}
+        muted
+        loop
+        playsInline
+        preload="none"
+        className="w-full h-full object-cover"
+      />
+    </div>
   );
 }
 
@@ -248,16 +274,8 @@ Phone: ${personalDetails.phoneNumbers.join(" / ")}
           : "py-3.5 px-5 bg-transparent"
         }`}>
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
-          {/* Logo */}
-          <button
-            onClick={() => { scrollToElement("hero"); setIsMenuOpen(false); }}
-            className="flex items-center font-display font-bold text-gray-900 dark:text-white group shrink-0"
-            aria-label="Home"
-          >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-              <Code2 className="w-4 h-4" />
-            </div>
-          </button>
+          {/* Left spacer to keep pill centered */}
+          <div className="hidden sm:flex items-center w-28 shrink-0" />
 
           {/* Horizontal scrollable pill nav (shows all items) */}
           <div className="flex-1 flex items-center justify-center overflow-x-auto scrollbar-none">
@@ -1046,12 +1064,17 @@ Phone: ${personalDetails.phoneNumbers.join(" / ")}
                         />
                       </div>
                       <motion.button
-
                         type="submit"
                         disabled={isSubmittingContact}
-                        className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg disabled:opacity-50 cursor-pointer shadow-sm transition-colors"
+                        className="w-full max-w-full box-border py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg disabled:opacity-50 cursor-pointer shadow-sm transition-colors flex items-center justify-center gap-2"
                       >
-                        {isSubmittingContact ? "Sending..." : "Send Message"}
+                        {isSubmittingContact ? (
+                          <span>Sending...</span>
+                        ) : (
+                          <>
+                            <Send className="w-3.5 h-3.5" /> Send
+                          </>
+                        )}
                       </motion.button>
                     </form>
                   )}
@@ -1126,7 +1149,8 @@ Phone: ${personalDetails.phoneNumbers.join(" / ")}
                         controls
                         autoPlay
                         playsInline
-                        preload="auto"
+                        muted
+                        preload="metadata"
                         className="w-full h-full object-contain"
                       />
                     </div>
