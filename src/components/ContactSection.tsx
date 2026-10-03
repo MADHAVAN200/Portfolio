@@ -117,49 +117,82 @@ Generated securely from madhavan-portfolio.local
   };
 
   return (
-    <section id="contact" className="py-10 relative overflow-hidden bg-gray-50/50 dark:bg-black/30">
-      {/* Light highlights */}
-      <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
+    <section
+      id="contact"
+      className="py-10 sm:py-14 md:py-20 lg:py-24 relative overflow-hidden bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#ffffff] dark:from-[#06070c] dark:via-[#080912] dark:to-[#040407] w-full max-w-full"
+    >
+      {/* ── Concentric Sonar / Radar Beacon Radio Waves ───── */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden transform-gpu">
+        {/* Radar Rings & Cardinal Axes */}
+        <svg
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] opacity-52 dark:opacity-32"
+          style={{
+            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 100px, black 220px, black calc(100% - 140px), transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 100px, black 220px, black calc(100% - 140px), transparent 100%)"
+          }}
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1000 1000"
+        >
+          <circle cx="500" cy="500" r="100" fill="none" stroke="#2563eb" strokeWidth="1.0" strokeDasharray="3,3" />
+          <circle cx="500" cy="500" r="220" fill="none" stroke="#4f46e5" strokeWidth="1.3" />
+          <circle cx="500" cy="500" r="360" fill="none" stroke="#2563eb" strokeWidth="1.1" strokeDasharray="6,6" />
+          <circle cx="500" cy="500" r="480" fill="none" stroke="#4f46e5" strokeWidth="1.3" />
+          <circle cx="500" cy="500" r="620" fill="none" stroke="#2563eb" strokeWidth="1.0" strokeDasharray="4,8" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Radar Cardinal Axis Crosshairs & Angle Rays */}
+          <line x1="500" y1="40" x2="500" y2="960" stroke="#2563eb" strokeWidth="1.0" strokeDasharray="4,6" opacity="0.45" />
+          <line x1="40" y1="500" x2="960" y2="500" stroke="#2563eb" strokeWidth="1.0" strokeDasharray="4,6" opacity="0.45" />
+          <line x1="180" y1="180" x2="820" y2="820" stroke="#4f46e5" strokeWidth="0.8" strokeDasharray="4,6" opacity="0.35" />
+          <line x1="820" y1="180" x2="180" y2="820" stroke="#4f46e5" strokeWidth="0.8" strokeDasharray="4,6" opacity="0.35" />
+
+          {/* Central Beacon Pulse */}
+          <circle cx="500" cy="500" r="14" fill="#2563eb" opacity="0.35" className="animate-ping" />
+          <circle cx="500" cy="500" r="5" fill="#2563eb" />
+        </svg>
+
+        {/* Central beacon warm glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[450px] bg-gradient-to-r from-blue-500/12 via-indigo-500/15 to-purple-500/10 rounded-full blur-[130px]" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full max-w-full">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white font-display">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 md:mb-10 w-full max-w-full">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white font-display">
             Collaborate on Intelligent Systems
           </h2>
-          <p className="mt-3 text-lg text-gray-600 dark:text-gray-400">
+          <p className="mt-2 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-400">
             Secure client inquiries, enterprise project coordination, research partnerships, and talent procurement.
           </p>
         </div>
 
         {/* Contact Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 lg:items-stretch w-full max-w-full">
           {/* Left panel: Info details */}
           <div className="lg:col-span-5 h-full flex flex-col">
-            <div className="bg-white/60 dark:bg-zinc-900/60 border border-gray-200/50 dark:border-zinc-800 rounded-xl p-6 sm:p-8 shadow-xl glass-panel text-left h-full flex flex-col justify-between">
+            <div className="bg-white/60 dark:bg-zinc-900/60 border border-gray-200/50 dark:border-zinc-800 rounded-xl p-4 sm:p-6 lg:p-8 shadow-xl glass-panel text-left h-full flex flex-col justify-between">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6 font-display">
+                <h3 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-4 sm:mb-6 font-display">
                   Contact &amp; Coordinates
                 </h3>
 
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-5">
                   {/* Phone */}
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/10 shrink-0 mt-0.5">
-                      <Phone className="w-4.5 h-4.5" />
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="p-2 sm:p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/10 shrink-0 mt-0.5">
+                      <Phone className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                     </div>
                     <div>
                       <span className="text-[10px] font-mono tracking-wide text-gray-400 block">Hotlines</span>
-                      <span className="block text-sm font-semibold text-gray-800 dark:text-gray-200 mt-0.5">
+                      <span className="block text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 mt-0.5">
                         {personalDetails.phoneNumbers.join("  |  ")}
                       </span>
                     </div>
                   </div>
 
                   {/* Mail */}
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/10 shrink-0 mt-0.5">
-                      <Mail className="w-4.5 h-4.5" />
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="p-2 sm:p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/10 shrink-0 mt-0.5">
+                      <Mail className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                     </div>
                     <div>
                       <span className="text-[10px] font-mono tracking-wide text-gray-400 block">Contact Channels</span>
@@ -167,7 +200,7 @@ Generated securely from madhavan-portfolio.local
                         href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalDetails.emails[0]}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-blue-500 transition-colors mt-0.5"
+                        className="block text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-blue-500 transition-colors mt-0.5"
                       >
                         {personalDetails.emails[0]}
                       </a>
@@ -175,7 +208,7 @@ Generated securely from madhavan-portfolio.local
                         href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalDetails.emails[1]}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block text-xs font-mono text-gray-500 hover:text-blue-500 transition-colors mt-1"
+                        className="block text-[11px] sm:text-xs font-mono text-gray-500 hover:text-blue-500 transition-colors mt-0.5"
                       >
                         {personalDetails.emails[1]}
                       </a>
@@ -183,9 +216,9 @@ Generated securely from madhavan-portfolio.local
                   </div>
 
                   {/* GitHub */}
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border border-neutral-500/10 shrink-0 mt-0.5">
-                      <Github className="w-4.5 h-4.5" />
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="p-2 sm:p-2.5 rounded-xl bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border border-neutral-500/10 shrink-0 mt-0.5">
+                      <Github className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                     </div>
                     <div>
                       <span className="text-[10px] font-mono tracking-wide text-gray-400 block">GitHub Forge</span>
@@ -193,7 +226,7 @@ Generated securely from madhavan-portfolio.local
                         href="https://github.com/MADHAVAN200"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-blue-500 transition-colors mt-0.5"
+                        className="block text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-blue-500 transition-colors mt-0.5"
                       >
                         github.com/MADHAVAN200
                       </a>
@@ -201,9 +234,9 @@ Generated securely from madhavan-portfolio.local
                   </div>
 
                   {/* LinkedIn */}
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/10 shrink-0 mt-0.5">
-                      <Linkedin className="w-4.5 h-4.5" />
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="p-2 sm:p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/10 shrink-0 mt-0.5">
+                      <Linkedin className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                     </div>
                     <div>
                       <span className="text-[10px] font-mono tracking-wide text-gray-400 block">Professional Network</span>
@@ -211,7 +244,7 @@ Generated securely from madhavan-portfolio.local
                         href="https://www.linkedin.com/in/madhavan-nadar-33a489265/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-blue-500 transition-colors mt-0.5"
+                        className="block text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-blue-500 transition-colors mt-0.5"
                       >
                         linkedin.com/in/madhavan-nadar-33a489265
                       </a>
@@ -221,14 +254,14 @@ Generated securely from madhavan-portfolio.local
               </div>
 
               {/* Bio facts summary */}
-              <div className="mt-8 pt-6 border-t border-gray-150 dark:border-zinc-800 space-y-4">
+              <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-150 dark:border-zinc-800 space-y-3 sm:space-y-4">
                 <div>
                   <span className="text-[10px] font-mono tracking-wide text-gray-400">Languages Fluency</span>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
                     {personalDetails.languages.map((lang) => (
                       <span
                         key={lang}
-                        className="text-xs px-2.5 py-0.5 rounded-md bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300"
+                        className="text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-md bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300"
                       >
                         {lang}
                       </span>
@@ -236,10 +269,10 @@ Generated securely from madhavan-portfolio.local
                   </div>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1 sm:pt-2">
                   <button
                     onClick={() => window.open(resumeUrl, "_blank")}
-                    className="w-full py-3 rounded-xl border border-gray-250/50 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/40 hover:bg-neutral-50 dark:hover:bg-zinc-800/80 text-gray-950 dark:text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 sm:py-3 rounded-xl border border-gray-250/50 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/40 hover:bg-neutral-50 dark:hover:bg-zinc-800/80 text-gray-950 dark:text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
                     <FileText className="w-4 h-4 text-indigo-500" /> View Resume
                   </button>
@@ -249,29 +282,29 @@ Generated securely from madhavan-portfolio.local
           </div>
 
           {/* Right panel: Glass-morphism Form */}
-          <div className="lg:col-span-7 h-full flex flex-col">
-            <div className="bg-white/60 dark:bg-zinc-900/60 border border-gray-200/50 dark:border-zinc-800 rounded-xl p-6 sm:p-8 shadow-xl glass-panel text-left h-full flex flex-col justify-between">
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 font-display flex items-center gap-2">
-                  <Send className="w-4.5 h-4.5 text-blue-500" /> Send a Message
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="bg-white/60 dark:bg-zinc-900/60 border border-gray-200/50 dark:border-zinc-800 rounded-xl p-4 sm:p-6 lg:p-8 shadow-xl glass-panel text-left flex flex-col justify-between h-full">
+              <div className="flex flex-col flex-1">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 font-display flex items-center gap-2">
+                  <Send className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-blue-500" /> Send a Message
                 </h3>
 
                 {success ? (
-                  <div className="p-8 text-center bg-emerald-500/5 border border-emerald-500/10 rounded-lg animate-in fade-in duration-300">
-                    <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-4">
-                      <CheckCircle2 className="w-6 h-6 animate-bounce" />
+                  <div className="p-6 sm:p-8 text-center bg-emerald-500/5 border border-emerald-500/10 rounded-lg animate-in fade-in duration-300">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                      <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 animate-bounce" />
                     </div>
-                    <h4 className="text-lg font-bold text-gray-900 dark:text-white">Message Synced Successfully</h4>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-2.5 max-w-sm mx-auto leading-relaxed">
+                    <h4 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Message Synced Successfully</h4>
+                    <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-2 max-w-sm mx-auto leading-relaxed">
                       Thank you. Your inquiry was processed and routed to Madhavan's primary system. You will receive a secure response within 6 standard business hours.
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4 flex flex-col h-full justify-between">
-                    <div className="space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4 flex flex-col flex-1">
+                    <div className="space-y-3 sm:space-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div>
-                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1.5">
+                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1">
                             Your Name *
                           </label>
                           <input
@@ -280,12 +313,12 @@ Generated securely from madhavan-portfolio.local
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                             placeholder="Enter name"
-                            className="w-full px-4 py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
+                            className="w-full px-3.5 py-2 sm:py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1.5">
+                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1">
                             Email Address *
                           </label>
                           <input
@@ -294,14 +327,14 @@ Generated securely from madhavan-portfolio.local
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             placeholder="Enter email"
-                            className="w-full px-4 py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
+                            className="w-full px-3.5 py-2 sm:py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div>
-                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1.5">
+                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1">
                             Subject Line
                           </label>
                           <input
@@ -309,12 +342,12 @@ Generated securely from madhavan-portfolio.local
                             value={formData.subject}
                             onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                             placeholder="Enter subject"
-                            className="w-full px-4 py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
+                            className="w-full px-3.5 py-2 sm:py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1.5">
+                          <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1">
                             Company Name
                           </label>
                           <input
@@ -322,22 +355,22 @@ Generated securely from madhavan-portfolio.local
                             value={formData.company}
                             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                             placeholder="Enter organization"
-                            className="w-full px-4 py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
+                            className="w-full px-3.5 py-2 sm:py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1.5">
+                        <label className="block text-[10px] font-mono tracking-wide text-gray-400 mb-1">
                           Your Message *
                         </label>
                         <textarea
                           required
-                          rows={4}
+                          rows={3}
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           placeholder="Enter message"
-                          className="w-full px-4 py-3 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40 resize-none"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1.5 focus:ring-blue-500/40 resize-none"
                         />
                       </div>
                     </div>
@@ -345,13 +378,13 @@ Generated securely from madhavan-portfolio.local
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-4"
+                      className="w-full max-w-full box-border py-2.5 sm:py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-4 sm:mt-6"
                     >
                       {isSubmitting ? (
-                        <span>Encrypting Payload...</span>
+                        <span>Sending...</span>
                       ) : (
                         <>
-                          <Send className="w-4 h-4" /> Send Secure Transmission
+                          <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Send
                         </>
                       )}
                     </button>

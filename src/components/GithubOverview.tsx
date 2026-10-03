@@ -624,47 +624,76 @@ export default function GithubOverview() {
       onViewportEnter={() => setHasBeenInView(true)}
       viewport={{ once: true, margin: "-10px" }}
       transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="py-10 relative overflow-hidden bg-gray-50/30 dark:bg-black/20 border-t border-gray-200/35 dark:border-zinc-800/20"
+      className="py-10 sm:py-14 md:py-20 lg:py-24 relative overflow-hidden bg-gradient-to-b from-[#ffffff] via-[#f8fafc] to-[#ffffff] dark:from-[#06070c] dark:via-[#090a12] dark:to-[#06070c]"
     >
+      {/* ── Hexagonal Honeycomb Matrix & Git Telemetry Watermarks ───── */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+        {/* Hexagonal Tech Mesh Pattern */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-50 dark:opacity-28 transform-gpu"
+          style={{
+            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 80px, black 160px, black calc(100% - 140px), transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 80px, black 160px, black calc(100% - 140px), transparent 100%)"
+          }}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern id="hex-grid" width="48" height="83.138" patternUnits="userSpaceOnUse">
+              <path
+                d="M48 0 L24 13.856 L0 0 L0 27.713 L24 41.569 L48 27.713 Z M0 55.426 L24 69.282 L48 55.426 L48 83.138 L24 96.994 L0 83.138 Z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.9"
+                className="text-purple-600/40 dark:text-purple-400/28"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#hex-grid)" />
+        </svg>
+
+        {/* Center-top dev analytics aurora */}
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-gradient-to-b from-purple-500/14 via-indigo-500/8 to-transparent rounded-full blur-[120px] transform-gpu pointer-events-none" />
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white font-display">
             Interactive Dev Analytics
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-gray-650 dark:text-gray-400 font-normal">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-base text-gray-650 dark:text-gray-400 font-normal">
             Real-world code contributions, codebase statistics, and interactive language composition metrics.
           </p>
         </div>
 
         {/* Contribution Graph Platform */}
-        <div className="bg-white/70 dark:bg-[#0c0c0f]/85 border border-gray-200/50 dark:border-zinc-800/80 rounded-xl p-6 sm:p-8 mb-12">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-gray-100 dark:border-white/5">
+        <div className="bg-white/70 dark:bg-[#0c0c0f]/85 border border-gray-200/50 dark:border-zinc-800/80 rounded-xl p-4 sm:p-6 lg:p-8 mb-6 sm:mb-10 md:mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 mb-4 sm:mb-8 pb-4 sm:pb-6 border-b border-gray-100 dark:border-white/5">
             <div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                <Flame className="w-5 h-5 text-indigo-500 animate-pulse" /> Contributions Heatmap
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <Flame className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-indigo-500 animate-pulse" /> Contributions Heatmap
               </h3>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 font-normal">
+              <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5 sm:mt-1 font-normal">
                 Visualizing live git commit pushes, branch merges, and pull request audits.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/15 text-[11px] text-gray-500 dark:text-gray-400">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-mono">
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/15 text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" /> Auto-sync
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/15">
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/15 text-[10px] sm:text-[11px]">
                 <Users className="w-3.5 h-3.5 text-blue-500" /> Followers: <span className="font-semibold text-gray-700 dark:text-gray-350">{profileStats.followers}</span>
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/15">
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/15 text-[10px] sm:text-[11px]">
                 <Award className="w-3.5 h-3.5 text-indigo-500" /> Year Contributions: <span className="font-semibold text-gray-700 dark:text-gray-350">{profileStats.yearContributions}</span>
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 xl:gap-8 items-start">
             {/* Left: Heatmap Canvas */}
             <div className="xl:col-span-8 space-y-4">
-              <div className="overflow-x-auto pb-4 pt-2 px-1 custom-scrollbar scroll-smooth">
+              <div className="overflow-x-auto pb-4 pt-2 px-1 custom-scrollbar scroll-smooth touch-pan-x">
                 <div className="min-w-[700px] flex items-center gap-3 p-3">
                   {/* Day Labels Column */}
                   <div className="flex flex-col gap-1.5 text-[9px] font-medium text-gray-400 dark:text-gray-500 w-8 select-none">
