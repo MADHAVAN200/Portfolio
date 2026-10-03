@@ -552,7 +552,8 @@ export default function ProjectAutomatorPopup({
                   controls
                   autoPlay
                   playsInline
-                  preload="auto"
+                  muted
+                  preload="metadata"
                   className="w-full h-full object-contain"
                 />
                 <div className="absolute top-3 left-3 pointer-events-none flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] text-white font-medium shadow-md">
