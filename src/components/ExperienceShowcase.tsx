@@ -175,9 +175,9 @@ export default function ExperienceShowcase() {
                     
                     {/* Executive Summary */}
                     <div className="relative p-3.5 sm:p-4 rounded-xl bg-gradient-to-br from-blue-500/[0.03] to-indigo-500/[0.01] dark:from-blue-500/[0.015] dark:to-transparent border border-blue-500/10">
-                      <h5 className="text-[9px] sm:text-[10px] font-semibold font-sans text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 sm:mb-1.5">
+                      <h4 className="text-[9px] sm:text-[10px] font-semibold font-sans text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 sm:mb-1.5">
                         Core Objective & Mandate
-                      </h5>
+                      </h4>
                       <p className="text-xs text-gray-600 dark:text-zinc-300 leading-relaxed font-sans italic">
                         "{internships[activeInternship].summary}"
                       </p>

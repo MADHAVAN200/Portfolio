@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { GitBranch, Star, Eye, Calendar, Award, Code2, Flame, RefreshCw, Users } from "lucide-react";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell, PieChart, Pie } from "recharts";
 import { motion } from "motion/react";
 import { projects, internships, responsibilities } from "../data";
 
@@ -117,7 +116,8 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const GRID_COLS = 24; // Compact responsive view for dashboard
 
 export default function GithubOverview() {
-  const [hasBeenInView, setHasBeenInView] = useState(false);
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const [charts, setCharts] = useState<typeof import("./githubCharts").default | null>(null);
   const [hoveredDay, setHoveredDay] = useState<{ date: string; count: number } | null>(null);
 
   // Dynamic technology frequency calculator from entire data.ts
@@ -550,7 +550,24 @@ export default function GithubOverview() {
   };
 
   useEffect(() => {
-    syncGithubData();
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const load = () => {
+      void syncGithubData();
+      import("./githubCharts").then(module => setCharts(module.default)).catch(error => console.warn("Chart loading failed", error));
+    };
+    if (!("IntersectionObserver" in window)) {
+      load();
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      load();
+    }, { rootMargin: "1000px 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   // Helper to generate calendar contribution patterns mapped relative to real current local date
@@ -621,7 +638,7 @@ export default function GithubOverview() {
       id="github"
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
-      onViewportEnter={() => setHasBeenInView(true)}
+      ref={sectionRef}
       viewport={{ once: true, margin: "-10px" }}
       transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="py-10 sm:py-14 md:py-20 lg:py-24 relative overflow-hidden bg-gradient-to-b from-[#ffffff] via-[#f8fafc] to-[#ffffff] dark:from-[#06070c] dark:via-[#090a12] dark:to-[#06070c]"
@@ -848,15 +865,15 @@ export default function GithubOverview() {
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center flex-grow">
                 {/* Visual horizontal bars */}
                 <div className="sm:col-span-8 w-full min-h-[175px] h-full">
-                  {hasBeenInView ? (
-                    <ResponsiveContainer width="100%" height={200} minWidth={0} minHeight={0}>
-                      <BarChart 
+                  {charts ? (
+                    <charts.ResponsiveContainer width="100%" height={200} minWidth={0} minHeight={0}>
+                      <charts.BarChart
                         data={techFrequencyData} 
                         layout="vertical"
                         margin={{ top: 2, right: 10, left: -25, bottom: 2 }}
                       >
-                        <XAxis type="number" hide />
-                        <YAxis 
+                        <charts.XAxis type="number" hide />
+                        <charts.YAxis
                           type="category" 
                           dataKey="name" 
                           stroke="#6b7280" 
@@ -866,7 +883,7 @@ export default function GithubOverview() {
                           width={115}
                           className="font-mono font-medium"
                         />
-                        <Tooltip
+                        <charts.Tooltip
                           contentStyle={{
                             background: "rgba(15, 23, 42, 0.95)",
                             border: "1px solid rgba(255, 255, 255, 0.1)",
@@ -877,7 +894,7 @@ export default function GithubOverview() {
                           itemStyle={{ color: "#818cf8" }}
                           cursor={{ fill: "rgba(148, 163, 184, 0.04)" }}
                         />
-                        <Bar 
+                        <charts.Bar
                           dataKey="count" 
                           barSize={10}
                           radius={[0, 4, 4, 0]}
@@ -886,11 +903,11 @@ export default function GithubOverview() {
                           animationEasing="ease-out"
                         >
                           {techFrequencyData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
+                            <charts.Cell key={`cell-${index}`} fill={entry.color} />
                           ))}
-                        </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
+                        </charts.Bar>
+                      </charts.BarChart>
+                    </charts.ResponsiveContainer>
                   ) : (
                     <div className="h-[200px] w-full bg-gray-550/5 animate-pulse rounded" />
                   )}
@@ -994,10 +1011,10 @@ export default function GithubOverview() {
                 {/* Donut and labels */}
                 <div className="w-full flex items-center justify-around gap-4 py-1.5 flex-grow">
                   <div className="w-24 h-24 shrink-0 transition-all duration-500">
-                    {hasBeenInView ? (
-                      <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                        <PieChart>
-                          <Pie
+                    {charts ? (
+                      <charts.ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+                        <charts.PieChart>
+                          <charts.Pie
                              data={langUsageState}
                              cx="50%"
                              cy="50%"
@@ -1010,11 +1027,11 @@ export default function GithubOverview() {
                              animationEasing="ease-out"
                           >
                             {langUsageState.map((entry, index) => (
-                              <Cell key={`cell-${index}`} fill={entry.color} />
+                              <charts.Cell key={`cell-${index}`} fill={entry.color} />
                             ))}
-                          </Pie>
-                        </PieChart>
-                      </ResponsiveContainer>
+                          </charts.Pie>
+                        </charts.PieChart>
+                      </charts.ResponsiveContainer>
                     ) : (
                       <div className="w-full h-full rounded-full border-4 border-dashed border-gray-200 dark:border-zinc-805 animate-spin-slow opacity-25" />
                     )}
@@ -1072,10 +1089,10 @@ export default function GithubOverview() {
                 </div>
 
                 <div className="w-full h-24 flex-grow py-1">
-                  {hasBeenInView ? (
-                    <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                      <BarChart data={dynamicMonthlyActivity} margin={{ top: 2, right: 2, left: -28, bottom: 0 }}>
-                        <XAxis 
+                  {charts ? (
+                    <charts.ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+                      <charts.BarChart data={dynamicMonthlyActivity} margin={{ top: 2, right: 2, left: -28, bottom: 0 }}>
+                        <charts.XAxis
                           dataKey="month" 
                           stroke="#888888" 
                           fontSize={9} 
@@ -1083,13 +1100,13 @@ export default function GithubOverview() {
                           axisLine={false} 
                           dy={3}
                         />
-                        <YAxis 
+                        <charts.YAxis
                           stroke="#888888" 
                           fontSize={9} 
                           tickLine={false} 
                           axisLine={false} 
                         />
-                        <Tooltip 
+                        <charts.Tooltip
                           contentStyle={{ 
                             background: "rgba(15, 23, 42, 0.95)", 
                             border: "1px solid rgba(255, 255, 255, 0.1)",
@@ -1108,7 +1125,7 @@ export default function GithubOverview() {
                           itemStyle={{ color: "#a5b4fc" }}
                           cursor={{ fill: "rgba(148, 163, 184, 0.06)" }}
                         />
-                        <Bar 
+                        <charts.Bar
                           dataKey="commits" 
                           fill="#3178C6" 
                           radius={[3, 3, 0, 0]}
@@ -1117,14 +1134,14 @@ export default function GithubOverview() {
                           animationEasing="ease-out"
                         >
                           {dynamicMonthlyActivity.map((entry, index) => (
-                            <Cell 
+                            <charts.Cell
                               key={`cell-${index}`} 
                               fill={entry.isCurrent ? "#4f46e5" : "#3178C6"} 
                             />
                           ))}
-                        </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
+                        </charts.Bar>
+                      </charts.BarChart>
+                    </charts.ResponsiveContainer>
                   ) : (
                     <div className="w-full h-full bg-gray-100/10 dark:bg-zinc-900/10 rounded animate-pulse" />
                   )}

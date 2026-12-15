@@ -1,6 +1,6 @@
+import { createPortal } from "react-dom";
 import React, { useState, useEffect } from "react";
 import { projects, ProjectItem } from "../data";
-import ProjectAutomatorPopup from "./ProjectAutomatorPopup";
 import {
   Github,
   Globe,
@@ -14,6 +14,8 @@ import {
   AlertTriangle
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+
+const ProjectAutomatorPopup = React.lazy(() => import("./ProjectAutomatorPopup"));
 
 export default function ProjectShowcase() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
@@ -302,14 +304,23 @@ export default function ProjectShowcase() {
       </div>
 
       {/* Automator Liquid Glass Sidebar Popup Drawer with Video & Deep Specs */}
-      <AnimatePresence>
-        {activeProject && (
-          <ProjectAutomatorPopup
-            project={activeProject}
-            onClose={() => setSelectedSlug(null)}
-          />
-        )}
-      </AnimatePresence>
+      {createPortal(
+        <React.Suspense fallback={
+          <button className="fixed inset-0 z-[120] bg-black/40 text-white" onClick={() => setSelectedSlug(null)}>
+            Loading project… Tap to cancel
+          </button>
+        }>
+          <AnimatePresence>
+            {activeProject && (
+              <ProjectAutomatorPopup
+                project={activeProject}
+                onClose={() => setSelectedSlug(null)}
+              />
+            )}
+          </AnimatePresence>
+        </React.Suspense>,
+        document.body
+      )}
     </motion.section>
   );
 }
