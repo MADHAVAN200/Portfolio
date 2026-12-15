@@ -37,8 +37,19 @@ const STARS = [
 export default function CosmicPlanetaryHero({ scrollToElement }: CosmicPlanetaryHeroProps) {
   const [activePlanetTip, setActivePlanetTip] = useState<string | null>(null);
 
+  const hero = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    const element = hero.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      element.classList.toggle("offscreen", !entry.isIntersecting);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col items-center justify-center pt-12 sm:pt-16 md:pt-20 pb-8 sm:pb-14 md:pb-16 overflow-hidden w-full max-w-full">
+    <section ref={hero} id="hero" className="relative min-h-screen flex flex-col items-center justify-center pt-12 sm:pt-16 md:pt-20 pb-8 sm:pb-14 md:pb-16 overflow-hidden w-full max-w-full">
       {/* ── 1. Cosmic Starfield & Ambient Nebula ───────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
         {/* Deep space radial vignette */}

@@ -1,13 +1,11 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Navbar from "./Navbar";
 import CosmicPlanetaryHero from "./CosmicPlanetaryHero";
 import AboutAndEducation from "./AboutAndEducation";
 import ProjectShowcase from "./ProjectShowcase";
-import { profile } from "../data";
 import {
   ArrowDown,
-  ArrowRight,
   Code2,
   Github,
   Linkedin,
@@ -23,7 +21,7 @@ const ContactSection = React.lazy(() => import("./ContactSection"));
 
 // Minimal inline fallback to avoid layout shift during lazy load
 const SectionFallback = () => (
-  <div className="py-16 flex items-center justify-center">
+  <div data-section-loading className="py-16 flex items-center justify-center">
     <div className="w-6 h-6 rounded-full border-2 border-blue-500/30 border-t-blue-500 animate-spin" />
   </div>
 );
@@ -33,15 +31,24 @@ interface DesktopViewProps {
   theme: "light" | "dark";
   toggleTheme: (e?: React.MouseEvent) => void;
   scrollToElement: (id: string) => void;
-  showScrollTop?: boolean;
 }
 
 export default function DesktopView({
   theme,
   toggleTheme,
   scrollToElement,
-  showScrollTop = false
 }: DesktopViewProps) {
+  const [renderSections, setRenderSections] = useState(false);
+  useEffect(() => {
+    // Let the hero paint before React starts laying out the longer sections.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        React.startTransition(() => setRenderSections(true));
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <div className="relative w-full max-w-full min-h-screen text-gray-800 dark:text-gray-200 dark:bg-[#050505] bg-[#fafafa] selection:bg-blue-500 selection:text-white">
       {/* 500px abstract background glass orb blur wrapped in clipped container */}
@@ -51,12 +58,20 @@ export default function DesktopView({
       </div>
 
       {/* Corporate Glass Header */}
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <Navbar scrollToElement={scrollToElement} theme={theme} toggleTheme={toggleTheme} />
 
       {/* 1. COSMIC PLANETARY HERO SECTION (Inspired by diagram.com) */}
       <CosmicPlanetaryHero scrollToElement={scrollToElement} />
 
-      {/* CORE INTEGRATION PANELS */}
+      {renderSections && <PortfolioSections />}
+      <ScrollToTop scrollToElement={scrollToElement} />
+    </div>
+  );
+}
+
+function PortfolioSections() {
+  return (
+    <>
       <main className="relative w-full max-w-full">
         {/* 2. ABOUT ME, 3. EDUCATION, and 7. ACHIEVEMENTS */}
         <AboutAndEducation />
@@ -68,7 +83,6 @@ export default function DesktopView({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="transform-gpu"
           >
             <ExperienceShowcase />
           </motion.div>
@@ -80,7 +94,6 @@ export default function DesktopView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-30px" }}
           transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="transform-gpu"
         >
           <ProjectShowcase />
         </motion.div>
@@ -92,7 +105,6 @@ export default function DesktopView({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="transform-gpu"
           >
             <SkillsGrid />
           </motion.div>
@@ -105,7 +117,6 @@ export default function DesktopView({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20px" }}
             transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="transform-gpu"
           >
             <GithubOverview />
           </motion.div>
@@ -118,7 +129,6 @@ export default function DesktopView({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="transform-gpu"
           >
             <LeadershipSection />
           </motion.div>
@@ -131,7 +141,6 @@ export default function DesktopView({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="transform-gpu"
           >
             <ContactSection />
           </motion.div>
@@ -195,22 +204,41 @@ export default function DesktopView({
         </div>
       </footer>
 
-      {/* Floating Scroll-to-Top Button for Mobile, Tablet, and Desktop */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 12 }}
-            transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            onClick={() => scrollToElement("hero")}
-            className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-gray-950/85 hover:bg-gray-900 dark:bg-white/10 dark:hover:bg-white/20 text-white backdrop-blur-md border border-gray-800/60 dark:border-white/15 shadow-xl cursor-pointer transition-all hover:scale-110 active:scale-95 flex items-center justify-center"
-            aria-label="Scroll to top"
-          >
-            <ArrowDown className="w-4 h-4 rotate-180" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </div>
+    </>
+  );
+}
+
+function ScrollToTop({ scrollToElement }: Pick<DesktopViewProps, "scrollToElement">) {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  useEffect(() => {
+    // Watch scroll position for top anchor button
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 500);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {showScrollTop && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.8, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.8, y: 12 }}
+          transition={{ type: "spring", stiffness: 300, damping: 25 }}
+          onClick={() => scrollToElement("hero")}
+          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-gray-950/85 hover:bg-gray-900 dark:bg-white/10 dark:hover:bg-white/20 text-white backdrop-blur-md border border-gray-800/60 dark:border-white/15 shadow-xl cursor-pointer transition-all hover:scale-110 active:scale-95 flex items-center justify-center"
+          aria-label="Scroll to top"
+        >
+          <ArrowDown className="w-4 h-4 rotate-180" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }

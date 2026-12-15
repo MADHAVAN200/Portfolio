@@ -1,4 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
 
 @variant dark (&:where(.dark, .dark *));
 
@@ -34,7 +38,6 @@ body {
   position: relative;
   /* Improve scrolling performance on mobile & ensure horizontal gestures never get stuck */
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
 }
 
 #root {
@@ -212,10 +215,9 @@ body {
   }
 }
 
-/* ── Content visibility for off-screen sections (improves initial render time) ── */
-.section-lazy {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 800px;
+/* Resume the same orbit positions when visitors return to the hero. */
+#hero.offscreen [class*="animate-orbit-spin-"] {
+  animation-play-state: paused;
 }
 
 /* ── Video optimization: ensure hardware acceleration for video elements ── */

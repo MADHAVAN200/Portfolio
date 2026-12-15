@@ -167,17 +167,6 @@ export default function App() {
     }
     return "light";
   })());
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 1024
-  );
-
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   const toggleTheme = (e?: React.MouseEvent) => {
     const nextTheme = theme === "dark" ? "light" : "dark";
 
@@ -269,30 +258,36 @@ export default function App() {
     }
   }, [theme]);
 
-  useEffect(() => {
-    // Watch scroll position for top anchor button
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 500);
-    };
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const pendingNavigation = React.useRef<MutationObserver | null>(null);
+  useEffect(() => () => pendingNavigation.current?.disconnect(), []);
 
   const scrollToElement = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - offset;
+    pendingNavigation.current?.disconnect();
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
+    const navigate = () => {
+      const target = document.getElementById(id);
+      // Wait for earlier placeholders too, since they change the destination's position.
+      if (!target || document.querySelector('[data-section-loading]')?.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        return false;
+      }
+
+      // Layout offsets exclude the entrance animations on sections and their parents.
+      let top = 0;
+      for (let node: HTMLElement | null = target; node; node = node.offsetParent as HTMLElement | null) {
+        top += node.offsetTop;
+      }
+      const instant = window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, top - 80), behavior: instant ? "instant" : "smooth" });
+      return true;
+    };
+
+    if (!navigate()) {
+      const observer = new MutationObserver(() => {
+        if (navigate()) observer.disconnect();
       });
+      observer.observe(document.body, { childList: true, subtree: true });
+      pendingNavigation.current = observer;
     }
   };
 
@@ -302,7 +297,6 @@ export default function App() {
         theme={theme}
         toggleTheme={toggleTheme}
         scrollToElement={scrollToElement}
-        showScrollTop={showScrollTop}
       />
     </Suspense>
   );
