@@ -1,11 +1,41 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import sharp from 'sharp';
 import {defineConfig} from 'vite';
+
+// Keep the original artwork in public and ship small, optimized tab icons.
+function portfolioAssets() {
+  return {
+    name: 'portfolio-assets',
+    apply: 'build',
+    async generateBundle() {
+      for (const name of ['favicon-transparent', 'favicon-black']) {
+        const source = await sharp(path.resolve('public', name + '.png'))
+          .resize(64, 64, { fit: 'contain', background: 'transparent' })
+          .png().toBuffer();
+        this.emitFile({ type: 'asset', fileName: 'assets/' + name + '-64.png', source });
+      }
+    },
+    transformIndexHtml(html, { bundle }) {
+      // Begin fetching the main view with the entry script, before React mounts.
+      const view = Object.values(bundle).find(chunk => chunk.type === 'chunk' && chunk.name === 'DesktopView');
+      const tags = view ? [view.fileName, ...view.imports]
+        .filter(file => !html.includes('/' + file))
+        .map(file => ({
+          tag: 'link',
+          attrs: { rel: 'modulepreload', crossorigin: '', href: '/' + file },
+          injectTo: 'head',
+        })) : [];
+      const page = html.replace(/\/(favicon-(?:black|transparent))\.png\?v=2/g, '/assets/$1-64.png');
+      return { html: page, tags };
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), portfolioAssets()],
     resolve: {
       alias: {
         '@': path.resolve('.'),
