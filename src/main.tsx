@@ -13,13 +13,14 @@ if (import.meta.env.PROD) {
 }
 
 // Initialize application root with performance metrics and telemetry providers
+const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 const container = document.getElementById('root');
 if (container) {
   createRoot(container).render(
     <StrictMode>
       <App />
-      <Analytics />
-      <SpeedInsights />
+      {!localPreview && <Analytics />}
+      {!localPreview && <SpeedInsights />}
     </StrictMode>,
   );
 }

@@ -2,14 +2,11 @@ import express from "express";
 import path from "path";
 import os from "os";
 import fs from "fs";
-import dotenv from "dotenv";
+import "dotenv/config";
 import { GoogleGenAI } from "@google/genai";
 import { logToSupabase } from "./src/lib/supabase.js";
 import nodemailer from "nodemailer";
 import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
-
-// Load configuration
-dotenv.config();
 
 // Initialize Nodemailer SMTP Transporter
 const emailUser = process.env.EMAIL_USER;
