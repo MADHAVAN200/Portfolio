@@ -1,3 +1,4 @@
+import { getCalendar, getCommits, getRepositories } from "./src/lib/githubActivity.js";
 import express from "express";
 import path from "path";
 import os from "os";
@@ -281,70 +282,30 @@ app.use(express.static(path.join(process.cwd(), "public")));
 // Export app for serverless environments (like Vercel)
 export default app;
 
-  // In-memory cache for GitHub API data to avoid rate limits
-  let githubCache: any = null;
-  let githubCacheTime = 0;
-  const GITHUB_CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
-
-  app.get("/api/github", async (req, res) => {
-    const now = Date.now();
-    if (githubCache && (now - githubCacheTime < GITHUB_CACHE_DURATION)) {
-      return res.json(githubCache);
-    }
-
-    try {
-      const headers: Record<string, string> = {
-        "User-Agent": "aistudio-build-portfolio",
-      };
-      if (process.env.GITHUB_TOKEN) {
-        headers["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
-      }
-
-      console.log("Fetching live data from GitHub API...");
-      const [profileRes, reposRes, eventsRes1, eventsRes2, calendarRes] = await Promise.all([
-        fetch("https://api.github.com/users/MADHAVAN200", { headers }).then(r => r.json()),
-        fetch("https://api.github.com/users/MADHAVAN200/repos?per_page=100", { headers }).then(r => r.json()),
-        fetch("https://api.github.com/users/MADHAVAN200/events?per_page=100&page=1", { headers }).then(r => r.json()),
-        fetch("https://api.github.com/users/MADHAVAN200/events?per_page=100&page=2", { headers }).then(r => r.json()),
-        fetch("https://github-contributions-api.jogruber.de/v4/MADHAVAN200").then(r => r.json()).catch(() => null),
-      ]);
-
-      // If rate limited, throw error to trigger cached fallback
-      if (
-        (profileRes && profileRes.message && profileRes.message.includes("rate limit")) ||
-        (reposRes && reposRes.message && reposRes.message.includes("rate limit"))
-      ) {
-        throw new Error("GitHub API rate limit exceeded");
-      }
-
-      const data = {
-        profile: profileRes,
-        repos: Array.isArray(reposRes) ? reposRes : [],
-        events: [
-          ...(Array.isArray(eventsRes1) ? eventsRes1 : []),
-          ...(Array.isArray(eventsRes2) ? eventsRes2 : [])
-        ],
-        calendar: calendarRes && calendarRes.contributions ? calendarRes.contributions : [],
-        timestamp: now,
-      };
-
-      githubCache = data;
-      githubCacheTime = now;
-      return res.json(data);
-    } catch (error: any) {
-      console.warn("GitHub API fetch failing/rate-limited, serving stale cache or empty defaults:", error.message);
-      if (githubCache) {
-        return res.json(githubCache);
-      }
-      return res.json({
-        profile: { followers: 12, public_repos: 24 },
-        repos: [],
-        events: [],
-        timestamp: now,
-        error: error.message
-      });
-    }
-  });
+// Share in-flight lookups and cache only successful public results.
+const githubCache = new Map<string, { expires: number; data: Promise<unknown> }>();
+app.get("/api/github", async (req, res) => {
+  const key = req.query.month ?? (req.query.repos === "1" ? "repos" : "calendar");
+  if (typeof key !== "string" || (key !== "calendar" && key !== "repos" &&
+      (!/^20\d{2}-(0[1-9]|1[0-2])$/.test(key) || key < "2023-01" || key > new Date().toISOString().slice(0, 7)))) {
+    return res.status(400).json({ error: "Invalid month" });
+  }
+  let entry = githubCache.get(key);
+  if (!entry || entry.expires <= Date.now()) {
+    const token = process.env.GITHUB_TOKEN;
+    const data = key === "calendar" ? getCalendar() : key === "repos" ? getRepositories(token) : getCommits(key, token);
+    entry = { expires: Date.now() + 300000, data };
+    githubCache.set(key, entry);
+  }
+  try {
+    const data = await entry.data;
+    res.set("Cache-Control", "public, max-age=60, s-maxage=300");
+    return res.json(data);
+  } catch {
+    githubCache.delete(key);
+    return res.status(502).json({ error: "GitHub data unavailable" });
+  }
+});
 
 // Prebaked high-fidelity, emoji-free static technology mapping summaries
 const STATIC_RECOMMENDATIONS: Record<string, string> = {
