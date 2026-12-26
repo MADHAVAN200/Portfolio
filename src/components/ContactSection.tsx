@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { personalDetails } from "../data";
 import { Mail, MapPin, Globe, Send, CheckCircle2, Phone, Calendar, Download, FileText, ArrowRight, Github, Linkedin } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 
 const resumeUrl = (import.meta.env?.VITE_RESUME_URL) || "/resume.pdf";
 
@@ -158,21 +157,21 @@ Generated securely from madhavan-portfolio.local
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 md:mb-10 w-full max-w-full">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white font-display">
-            Collaborate on Intelligent Systems
+            Get in touch
           </h2>
           <p className="mt-2 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-400">
-            Secure client inquiries, enterprise project coordination, research partnerships, and talent procurement.
+            Have a project in mind or a question about my work? Send me a message.
           </p>
         </div>
 
         {/* Contact Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 lg:items-stretch w-full max-w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 lg:items-stretch w-full max-w-full [overflow-wrap:anywhere]">
           {/* Left panel: Info details */}
           <div className="lg:col-span-5 h-full flex flex-col">
             <div className="bg-white/60 dark:bg-zinc-900/60 border border-gray-200/50 dark:border-zinc-800 rounded-xl p-4 sm:p-6 lg:p-8 shadow-xl glass-panel text-left h-full flex flex-col justify-between">
               <div>
                 <h3 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-4 sm:mb-6 font-display">
-                  Contact &amp; Coordinates
+                  Contact details
                 </h3>
 
                 <div className="space-y-4 sm:space-y-5">
@@ -294,9 +293,9 @@ Generated securely from madhavan-portfolio.local
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-3 sm:mb-4">
                       <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 animate-bounce" />
                     </div>
-                    <h4 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Message Synced Successfully</h4>
+                    <h4 role="status" className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Message sent</h4>
                     <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-2 max-w-sm mx-auto leading-relaxed">
-                      Thank you. Your inquiry was processed and routed to Madhavan's primary system. You will receive a secure response within 6 standard business hours.
+                      Thanks for getting in touch. I’ll reply by email.
                     </p>
                   </div>
                 ) : (
@@ -401,11 +400,11 @@ Generated securely from madhavan-portfolio.local
         <div className="fixed inset-0 z-[100] overflow-y-auto bg-gray-950/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white text-gray-900 w-full max-w-3xl rounded-xl border border-gray-250 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col transform transition-transform scale-100 animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="p-5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+            <div className="p-4 sm:p-5 border-b border-gray-200 bg-gray-50 flex flex-wrap items-center gap-3 justify-between">
               <div className="flex items-center gap-2.5">
                 <FileText className="w-5 h-5 text-indigo-600" />
                 <h3 className="font-semibold text-sm sm:text-base text-gray-900">
-                  Madhavan Nadar | Interactive Curriculum Vitae
+                  Madhavan Nadar · Résumé
                 </h3>
               </div>
               <div className="flex gap-2">
@@ -419,13 +418,13 @@ Generated securely from madhavan-portfolio.local
                   onClick={() => setShowResumeModal(false)}
                   className="p-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-150 text-gray-600 text-[11px] font-medium cursor-pointer"
                 >
-                  Collapse
+                  Close
                 </button>
               </div>
             </div>
 
             {/* Resume content viewport */}
-            <div className="p-6 overflow-y-auto space-y-6 font-sans text-xs bg-white text-left selection:bg-indigo-200">
+            <div className="p-4 sm:p-6 [overflow-wrap:anywhere] overflow-y-auto space-y-6 font-sans text-xs bg-white text-left selection:bg-indigo-200">
               {/* Header block */}
               <div className="text-center pb-5 border-b border-gray-200 space-y-1">
                 <h4 className="text-2xl font-bold text-gray-900">MADHAVAN NADAR</h4>
@@ -450,7 +449,7 @@ Generated securely from madhavan-portfolio.local
               {/* Work history */}
               <div className="space-y-4">
                 <h5 className="font-semibold text-xs uppercase tracking-wider text-indigo-600 border-b border-gray-200 pb-1">
-                  Professional Tenure
+                  Experience
                 </h5>
 
                 <div className="space-y-3.5">
@@ -495,7 +494,7 @@ Generated securely from madhavan-portfolio.local
               {/* Education section */}
               <div className="space-y-2">
                 <h5 className="font-semibold text-xs uppercase tracking-wider text-indigo-600 border-b border-gray-200 pb-1">
-                  Academia
+                  Education
                 </h5>
                 <div>
                   <div className="flex justify-between items-center font-semibold text-gray-900">
@@ -512,24 +511,6 @@ Generated securely from madhavan-portfolio.local
         </div>
       )}
 
-      {/* Liquid Glass Toaster for Contact Success */}
-      <AnimatePresence>
-        {success && (
-          <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, scale: 1, x: "-50%" }}
-            exit={{ opacity: 0, y: 20, scale: 0.9, x: "-50%" }}
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
-            className="fixed bottom-8 left-1/2 z-[200] flex items-center gap-3 px-5 py-3.5 rounded-xl border border-white/20 dark:border-white/10 bg-white/50 dark:bg-[#0c0c0f]/50 backdrop-blur-xl shadow-2xl text-gray-900 dark:text-white w-[90%] max-w-sm"
-          >
-            <CheckCircle2 className="w-5 h-5 text-emerald-500 animate-bounce animate-pulse" />
-            <div className="text-left flex-1 min-w-0">
-              <p className="text-xs font-bold leading-tight font-display">Message Sent</p>
-              <p className="text-[10px] text-gray-500 dark:text-zinc-400 mt-0.5 truncate">Your transmission has been securely routed.</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

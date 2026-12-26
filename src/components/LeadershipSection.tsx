@@ -57,7 +57,7 @@ export default function LeadershipSection() {
             Leadership
           </h2>
           <p className="mt-2 sm:mt-3 text-xs sm:text-base text-gray-600 dark:text-gray-400 font-normal">
-            Fostering technical growth, designing beautiful products, and managing high-performance creative departments.
+            My work with clients, student groups and the Mumbai developer community.
           </p>
         </div>
 

@@ -191,26 +191,26 @@ function Purple3DStars() {
 }
 
 // --- 4x3 Icon Grid (Card 2) - Clean SVGs & Liquid Glass -----------------------
-function TechIconGrid() {
-  const techItems = [
-    { name: "Python", icon: <PythonSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "PyTorch", icon: <PyTorchSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "TypeScript", icon: <TypeScriptSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "React", icon: <ReactSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "AWS Cloud", icon: <AWSSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "Docker", icon: <DockerSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "PostgreSQL", icon: <PostgresSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "LangChain", icon: <LangChainSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "Next.js", icon: <NextJsSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "Redis", icon: <RedisSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "Flutter", icon: <FlutterSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-    { name: "FastAPI", icon: <FastAPISVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
-  ];
+const techItems = [
+  { name: "Python", icon: <PythonSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "PyTorch", icon: <PyTorchSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "TypeScript", icon: <TypeScriptSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "React", icon: <ReactSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "AWS Cloud", icon: <AWSSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "Docker", icon: <DockerSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "PostgreSQL", icon: <PostgresSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "LangChain", icon: <LangChainSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "Next.js", icon: <NextJsSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "Redis", icon: <RedisSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "Flutter", icon: <FlutterSVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+  { name: "FastAPI", icon: <FastAPISVG className="w-3.5 h-3.5 sm:w-5 sm:h-5" /> },
+];
 
+function TechIconGrid({ items = techItems }) {
   return (
     <div className="relative w-full pt-1 sm:pt-2 pb-0.5 sm:pb-2">
       <div className="grid grid-cols-4 sm:grid-cols-6 gap-1 sm:gap-2">
-        {techItems.map((item) => (
+        {items.map((item) => (
           <div
             key={item.name}
             className="group relative aspect-square rounded-lg sm:rounded-2xl bg-gradient-to-b from-white/70 to-white/40 dark:from-white/[0.07] dark:to-white/[0.02] border border-white/80 dark:border-white/10 hover:border-purple-400/70 dark:hover:border-purple-400/50 p-1 sm:p-2 flex flex-col items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_4px_12px_rgba(0,0,0,0.03)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_6px_20px_rgba(168,85,247,0.2)] backdrop-blur-xl"
@@ -218,7 +218,7 @@ function TechIconGrid() {
             <div className="flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
               {item.icon}
             </div>
-            <span className="text-[7.5px] xs:text-[8px] sm:text-[9.5px] text-gray-700 dark:text-zinc-300 font-medium tracking-tight mt-0.5 sm:mt-1.5 truncate max-w-full">
+            <span className="text-[7.5px] xs:text-[8px] sm:text-[9.5px] text-gray-700 dark:text-zinc-300 font-medium tracking-tight mt-0.5 sm:mt-1.5 min-w-0 [overflow-wrap:anywhere] max-w-full">
               {item.name}
             </span>
           </div>
@@ -258,11 +258,10 @@ function SemanticRAGCard() {
 
         {/* Mini chip bottom row */}
         <div className="relative z-10 flex items-center justify-between text-[8px] sm:text-[9px] text-gray-700 dark:text-zinc-300 bg-white/90 dark:bg-white/5 rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 sm:py-1 border border-gray-200/80 dark:border-white/10 shadow-xs">
-          <span className="flex items-center gap-1 font-medium truncate">
-            <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse shrink-0" />
+          <span className="flex items-center gap-1 font-medium min-w-0 [overflow-wrap:anywhere]">
             RAG
           </span>
-          <span className="text-purple-600 dark:text-purple-400 font-semibold truncate">Hybrid</span>
+          <span className="text-purple-600 dark:text-purple-400 font-semibold min-w-0 [overflow-wrap:anywhere]">Hybrid</span>
         </div>
       </div>
     </div>
@@ -305,7 +304,7 @@ function VisionDetectionMockup() {
       <div className="relative flex-1 max-w-[220px] space-y-1.5 sm:space-y-2">
         <div className="rounded-xl sm:rounded-2xl bg-white/80 dark:bg-[#181926] border border-gray-200/80 dark:border-white/10 p-2 sm:p-2.5 shadow-xs backdrop-blur-md">
           <div className="flex items-center justify-between text-[8px] sm:text-[9.5px] text-gray-600 dark:text-zinc-400 mb-0.5 sm:mb-1">
-            <span className="text-purple-700 dark:text-purple-300 font-medium truncate">Confidence Score</span>
+            <span className="text-purple-700 dark:text-purple-300 font-medium min-w-0 [overflow-wrap:anywhere]">Confidence Score</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">98.7%</span>
           </div>
           <div className="w-full bg-gray-100 dark:bg-zinc-800 rounded-full h-1 sm:h-1.5 overflow-hidden">
@@ -314,7 +313,7 @@ function VisionDetectionMockup() {
         </div>
 
         <div className="rounded-xl sm:rounded-2xl bg-white/80 dark:bg-[#181926] border border-gray-200/80 dark:border-purple-500/20 p-2 sm:p-2.5 shadow-xs flex items-center justify-between text-[8px] sm:text-[9.5px] backdrop-blur-md">
-          <span className="text-gray-700 dark:text-zinc-300 font-medium truncate">Inference Engine</span>
+          <span className="text-gray-700 dark:text-zinc-300 font-medium min-w-0 [overflow-wrap:anywhere]">Inference Engine</span>
           <span className="text-blue-600 dark:text-cyan-400 font-bold ml-1">TensorRT GPU</span>
         </div>
       </div>
@@ -331,11 +330,10 @@ function StardustCopyStream() {
       <div className="relative z-10 px-2.5 sm:px-4 space-y-1.5 sm:space-y-2.5 w-full max-w-sm">
         <div className="text-[9px] sm:text-[10px] text-purple-900 dark:text-purple-200 font-medium bg-white/90 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-500/30 rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-xs backdrop-blur-md flex items-center gap-1.5 sm:gap-2">
           <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
-          <span className="truncate">Automated Agent Orchestration</span>
+          <span className="[overflow-wrap:anywhere]">Automated Agent Orchestration</span>
         </div>
         <div className="text-[9px] sm:text-[10px] text-gray-800 dark:text-zinc-300 font-medium bg-white/90 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg sm:rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-xs backdrop-blur-md flex items-center gap-1.5 sm:gap-2">
-          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse shrink-0" />
-          <span className="truncate">Zero boilerplate, event-driven streaming</span>
+          <span className="[overflow-wrap:anywhere]">Zero boilerplate, event-driven streaming</span>
         </div>
       </div>
     </div>
@@ -355,7 +353,7 @@ function AISpellbook() {
           <Bot className="w-4 h-4 sm:w-6 sm:h-6 text-purple-200 filter drop-shadow-[0_0_6px_rgba(233,213,255,0.8)]" />
         </div>
         <span className="text-[7.5px] sm:text-[9px] tracking-wider text-purple-100 mt-1.5 sm:mt-2.5 font-semibold uppercase">
-          LoRA • PEFT
+          LoRA &amp; PEFT
         </span>
         <span className="text-[7px] sm:text-[8px] text-purple-300/90 font-medium">vLLM 4-bit</span>
       </div>
@@ -370,9 +368,9 @@ function SystemArchitectureTree() {
       <div className="w-full max-w-md rounded-xl sm:rounded-2xl bg-white/80 dark:bg-[#0f1017] border border-gray-200/80 dark:border-white/10 p-2 sm:p-3 shadow-xs dark:shadow-xl space-y-1 sm:space-y-1.5 relative overflow-hidden backdrop-blur-md">
         {/* Layer 1 - Root cluster */}
         <div className="flex items-center justify-between text-[8.5px] sm:text-[10px] text-gray-700 dark:text-zinc-400 px-2 py-0.5 sm:py-1 rounded-lg">
-          <div className="flex items-center gap-1.5 sm:gap-2 truncate">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 [overflow-wrap:anywhere]">
             <span className="text-gray-400 dark:text-zinc-500 font-bold">#</span>
-            <span className="font-semibold text-gray-900 dark:text-zinc-300 truncate">Cluster::Production-East</span>
+            <span className="font-semibold text-gray-900 dark:text-zinc-300 min-w-0 [overflow-wrap:anywhere]">Cluster::Production-East</span>
           </div>
           <span className="text-[7.5px] sm:text-[8px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-1.5 py-0.2 rounded font-semibold shrink-0">
             Healthy
@@ -381,9 +379,9 @@ function SystemArchitectureTree() {
 
         {/* Layer 2 - Selected Active RAG frame */}
         <div className="flex items-center justify-between text-[8.5px] sm:text-[10px] bg-blue-50/90 dark:bg-blue-500/15 border border-blue-300/80 dark:border-cyan-400/50 text-blue-900 dark:text-cyan-200 px-2 py-1 sm:py-1.5 rounded-lg sm:rounded-xl shadow-xs">
-          <div className="flex items-center gap-1.5 sm:gap-2 truncate">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 [overflow-wrap:anywhere]">
             <span className="text-blue-600 dark:text-cyan-400 font-bold">#</span>
-            <span className="font-semibold truncate">service-rag-vector-ingest</span>
+            <span className="font-semibold min-w-0 [overflow-wrap:anywhere]">service-rag-vector-ingest</span>
           </div>
           <span className="text-[7.5px] sm:text-[8px] bg-blue-600/10 dark:bg-cyan-400/20 text-blue-700 dark:text-cyan-200 border border-blue-400/30 dark:border-cyan-300/40 px-1.5 py-0.2 rounded font-semibold shrink-0">
             Active
@@ -392,18 +390,18 @@ function SystemArchitectureTree() {
 
         {/* Layer 3 */}
         <div className="flex items-center justify-between text-[8.5px] sm:text-[10px] text-gray-600 dark:text-zinc-400 px-2 py-0.5 sm:py-1 rounded-lg pl-4 sm:pl-6">
-          <div className="flex items-center gap-1.5 sm:gap-2 truncate">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 [overflow-wrap:anywhere]">
             <span className="text-gray-400 dark:text-zinc-500 font-medium">↳ #</span>
-            <span className="font-medium truncate">worker-gemini-multimodal</span>
+            <span className="font-medium min-w-0 [overflow-wrap:anywhere]">worker-gemini-multimodal</span>
           </div>
           <span className="text-[7.5px] sm:text-[8px] text-gray-500 dark:text-zinc-500 font-semibold shrink-0">340 req/s</span>
         </div>
 
         {/* Layer 4 */}
         <div className="flex items-center justify-between text-[8.5px] sm:text-[10px] text-gray-600 dark:text-zinc-400 px-2 py-0.5 sm:py-1 rounded-lg pl-4 sm:pl-6">
-          <div className="flex items-center gap-1.5 sm:gap-2 truncate">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 [overflow-wrap:anywhere]">
             <span className="text-gray-400 dark:text-zinc-500 font-medium">↳ #</span>
-            <span className="font-medium truncate">database-postgres-shards</span>
+            <span className="font-medium min-w-0 [overflow-wrap:anywhere]">database-postgres-shards</span>
           </div>
           <span className="text-[7.5px] sm:text-[8px] text-gray-500 dark:text-zinc-500 font-semibold shrink-0">Synchronized</span>
         </div>
@@ -449,11 +447,12 @@ export default function SkillsGrid() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showFullDirectory, setShowFullDirectory] = useState(false);
 
-  // Filter categories and their skills based on the search input
+  const query = searchQuery.trim().toLowerCase();
+  const matchingTools = query ? techItems.filter(tool => tool.name.toLowerCase().includes(query)) : [];
   const searchedCategories = techStackCategories
     .map((category) => {
       const filteredSkills = category.skills.filter((skill) =>
-        skill.name.toLowerCase().includes(searchQuery.toLowerCase())
+        [category.title, skill.name, skill.level].some(text => text.toLowerCase().includes(query))
       );
       return {
         ...category,
@@ -491,10 +490,10 @@ export default function SkillsGrid() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 md:mb-12">
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-950 dark:text-white">
-            Skills & Capabilities
+            Skills
           </h2>
           <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-gray-600 dark:text-zinc-400 leading-relaxed max-w-2xl mx-auto font-normal">
-            Autonomous multi-agent orchestration, enterprise vector RAG, distributed cloud backends, and human-centered interfaces.
+            The tools I use to train models, build interfaces and run applications.
           </p>
         </div>
 
@@ -504,7 +503,7 @@ export default function SkillsGrid() {
           <div className="col-span-1 lg:col-span-1 rounded-xl sm:rounded-3xl p-3 sm:p-5 md:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group bg-gradient-to-b from-white/65 via-white/35 to-purple-500/[0.04] dark:from-white/[0.08] dark:via-[#131424]/40 dark:to-[#0d0e19]/60 backdrop-blur-2xl sm:backdrop-blur-3xl border border-white/80 dark:border-white/[0.12] shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.9),0_8px_30px_rgba(31,38,135,0.06)] dark:shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.16),0_12px_36px_0_rgba(0,0,0,0.55)] hover:border-purple-400/70 dark:hover:border-purple-400/50 hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,1),0_16px_40px_rgba(168,85,247,0.16)] dark:hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.25),0_16px_40px_rgba(168,85,247,0.28)] hover:-translate-y-1 transform-gpu before:absolute before:inset-x-0 before:top-0 before:h-[45%] before:bg-gradient-to-b before:from-white/40 before:to-transparent dark:before:from-white/[0.06] before:rounded-t-xl sm:before:rounded-t-3xl before:pointer-events-none after:absolute after:inset-0 after:rounded-xl sm:after:rounded-3xl after:bg-gradient-to-tr after:from-purple-500/[0.02] after:via-transparent after:to-blue-500/[0.03] dark:after:from-purple-500/[0.05] dark:after:to-blue-500/[0.05] after:pointer-events-none">
             <div className="relative z-10">
               <h3 className="text-xs sm:text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                Design with AI magic
+                AI agents
               </h3>
               <p className="mt-0.5 sm:mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-zinc-400 leading-snug sm:leading-relaxed">
                 Autonomous agents with LangChain & structured reasoning.
@@ -517,10 +516,10 @@ export default function SkillsGrid() {
           <div className="col-span-2 lg:col-span-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group bg-gradient-to-b from-white/65 via-white/35 to-purple-500/[0.04] dark:from-white/[0.08] dark:via-[#131424]/40 dark:to-[#0d0e19]/60 backdrop-blur-2xl sm:backdrop-blur-3xl border border-white/80 dark:border-white/[0.12] shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.9),0_8px_30px_rgba(31,38,135,0.06)] dark:shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.16),0_12px_36px_0_rgba(0,0,0,0.55)] hover:border-purple-400/70 dark:hover:border-purple-400/50 hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,1),0_16px_40px_rgba(168,85,247,0.16)] dark:hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.25),0_16px_40px_rgba(168,85,247,0.28)] hover:-translate-y-1 transform-gpu before:absolute before:inset-x-0 before:top-0 before:h-[45%] before:bg-gradient-to-b before:from-white/40 before:to-transparent dark:before:from-white/[0.06] before:rounded-t-2xl sm:before:rounded-t-3xl before:pointer-events-none after:absolute after:inset-0 after:rounded-2xl sm:after:rounded-3xl after:bg-gradient-to-tr after:from-purple-500/[0.02] after:via-transparent after:to-blue-500/[0.03] dark:after:from-purple-500/[0.05] dark:after:to-blue-500/[0.05] after:pointer-events-none">
             <div className="relative z-10">
               <h3 className="text-xs sm:text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                Generate scalable tooling for anything
+                Development tools
               </h3>
               <p className="mt-0.5 sm:mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-zinc-400 leading-snug sm:leading-relaxed">
-                Production-grade languages, libraries, and cloud runtimes battle-tested across enterprise systems.
+                Languages, libraries and cloud services I use across projects.
               </p>
             </div>
             <TechIconGrid />
@@ -530,7 +529,7 @@ export default function SkillsGrid() {
           <div className="col-span-1 lg:col-span-1 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group bg-gradient-to-b from-white/65 via-white/35 to-purple-500/[0.04] dark:from-white/[0.08] dark:via-[#131424]/40 dark:to-[#0d0e19]/60 backdrop-blur-2xl sm:backdrop-blur-3xl border border-white/80 dark:border-white/[0.12] shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.9),0_8px_30px_rgba(31,38,135,0.06)] dark:shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.16),0_12px_36px_0_rgba(0,0,0,0.55)] hover:border-purple-400/70 dark:hover:border-purple-400/50 hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,1),0_16px_40px_rgba(168,85,247,0.16)] dark:hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.25),0_16px_40px_rgba(168,85,247,0.28)] hover:-translate-y-1 transform-gpu before:absolute before:inset-x-0 before:top-0 before:h-[45%] before:bg-gradient-to-b before:from-white/40 before:to-transparent dark:before:from-white/[0.06] before:rounded-t-2xl sm:before:rounded-t-3xl before:pointer-events-none after:absolute after:inset-0 after:rounded-2xl sm:after:rounded-3xl after:bg-gradient-to-tr after:from-purple-500/[0.02] after:via-transparent after:to-blue-500/[0.03] dark:after:from-purple-500/[0.05] dark:after:to-blue-500/[0.05] after:pointer-events-none">
             <div className="relative z-10">
               <h3 className="text-xs sm:text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                Conjure up intelligence
+                Search and retrieval
               </h3>
               <p className="mt-0.5 sm:mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-zinc-400 leading-snug sm:leading-relaxed">
                 Semantic vector retrieval with hybrid search & embeddings.
@@ -556,10 +555,10 @@ export default function SkillsGrid() {
           <div className="col-span-2 lg:col-span-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group bg-gradient-to-b from-white/65 via-white/35 to-purple-500/[0.04] dark:from-white/[0.08] dark:via-[#131424]/40 dark:to-[#0d0e19]/60 backdrop-blur-2xl sm:backdrop-blur-3xl border border-white/80 dark:border-white/[0.12] shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.9),0_8px_30px_rgba(31,38,135,0.06)] dark:shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.16),0_12px_36px_0_rgba(0,0,0,0.55)] hover:border-purple-400/70 dark:hover:border-purple-400/50 hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,1),0_16px_40px_rgba(168,85,247,0.16)] dark:hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.25),0_16px_40px_rgba(168,85,247,0.28)] hover:-translate-y-1 transform-gpu before:absolute before:inset-x-0 before:top-0 before:h-[45%] before:bg-gradient-to-b before:from-white/40 before:to-transparent dark:before:from-white/[0.06] before:rounded-t-2xl sm:before:rounded-t-3xl before:pointer-events-none after:absolute after:inset-0 after:rounded-2xl sm:after:rounded-3xl after:bg-gradient-to-tr after:from-purple-500/[0.02] after:via-transparent after:to-blue-500/[0.03] dark:after:from-purple-500/[0.05] dark:after:to-blue-500/[0.05] after:pointer-events-none">
             <div className="relative z-10">
               <h3 className="text-xs sm:text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                Wave goodbye to boilerplate & downtime
+                Automation
               </h3>
               <p className="mt-0.5 sm:mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-zinc-400 leading-snug sm:leading-relaxed">
-                Replacing static pipelines with event-driven streaming, automated token optimization, and zero downtime.
+                Event streams and tools for managing token usage.
               </p>
             </div>
             <StardustCopyStream />
@@ -569,10 +568,10 @@ export default function SkillsGrid() {
           <div className="col-span-1 lg:col-span-1 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group bg-gradient-to-b from-white/65 via-white/35 to-purple-500/[0.04] dark:from-white/[0.08] dark:via-[#131424]/40 dark:to-[#0d0e19]/60 backdrop-blur-2xl sm:backdrop-blur-3xl border border-white/80 dark:border-white/[0.12] shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.9),0_8px_30px_rgba(31,38,135,0.06)] dark:shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.16),0_12px_36px_0_rgba(0,0,0,0.55)] hover:border-purple-400/70 dark:hover:border-purple-400/50 hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,1),0_16px_40px_rgba(168,85,247,0.16)] dark:hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.25),0_16px_40px_rgba(168,85,247,0.28)] hover:-translate-y-1 transform-gpu before:absolute before:inset-x-0 before:top-0 before:h-[45%] before:bg-gradient-to-b before:from-white/40 before:to-transparent dark:before:from-white/[0.06] before:rounded-t-2xl sm:before:rounded-t-3xl before:pointer-events-none after:absolute after:inset-0 after:rounded-2xl sm:after:rounded-3xl after:bg-gradient-to-tr after:from-purple-500/[0.02] after:via-transparent after:to-blue-500/[0.03] dark:after:from-purple-500/[0.05] dark:after:to-blue-500/[0.05] after:pointer-events-none">
             <div className="relative z-10">
               <h3 className="text-xs sm:text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                Your AI spellbook
+                Model fine-tuning
               </h3>
               <p className="mt-0.5 sm:mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-zinc-400 leading-snug sm:leading-relaxed">
-                LoRA adapters, PEFT optimization & 4-bit edge recipes.
+                LoRA adapters, PEFT and 4-bit quantization.
               </p>
             </div>
             <AISpellbook />
@@ -582,7 +581,7 @@ export default function SkillsGrid() {
           <div className="col-span-2 lg:col-span-2 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group bg-gradient-to-b from-white/65 via-white/35 to-purple-500/[0.04] dark:from-white/[0.08] dark:via-[#131424]/40 dark:to-[#0d0e19]/60 backdrop-blur-2xl sm:backdrop-blur-3xl border border-white/80 dark:border-white/[0.12] shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.9),0_8px_30px_rgba(31,38,135,0.06)] dark:shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.16),0_12px_36px_0_rgba(0,0,0,0.55)] hover:border-purple-400/70 dark:hover:border-purple-400/50 hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,1),0_16px_40px_rgba(168,85,247,0.16)] dark:hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.25),0_16px_40px_rgba(168,85,247,0.28)] hover:-translate-y-1 transform-gpu before:absolute before:inset-x-0 before:top-0 before:h-[45%] before:bg-gradient-to-b before:from-white/40 before:to-transparent dark:before:from-white/[0.06] before:rounded-t-2xl sm:before:rounded-t-3xl before:pointer-events-none after:absolute after:inset-0 after:rounded-2xl sm:after:rounded-3xl after:bg-gradient-to-tr after:from-purple-500/[0.02] after:via-transparent after:to-blue-500/[0.03] dark:after:from-purple-500/[0.05] dark:after:to-blue-500/[0.05] after:pointer-events-none">
             <div className="relative z-10">
               <h3 className="text-xs sm:text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                Magically architect your systems
+                Cloud infrastructure
               </h3>
               <p className="mt-0.5 sm:mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-zinc-400 leading-snug sm:leading-relaxed">
                 Self-healing microservice clusters, automated AWS orchestration, and distributed PostgreSQL shards.
@@ -595,10 +594,10 @@ export default function SkillsGrid() {
           <div className="col-span-1 lg:col-span-1 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group bg-gradient-to-b from-white/65 via-white/35 to-purple-500/[0.04] dark:from-white/[0.08] dark:via-[#131424]/40 dark:to-[#0d0e19]/60 backdrop-blur-2xl sm:backdrop-blur-3xl border border-white/80 dark:border-white/[0.12] shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.9),0_8px_30px_rgba(31,38,135,0.06)] dark:shadow-[inset_0_1px_1.5px_0_rgba(255,255,255,0.16),0_12px_36px_0_rgba(0,0,0,0.55)] hover:border-purple-400/70 dark:hover:border-purple-400/50 hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,1),0_16px_40px_rgba(168,85,247,0.16)] dark:hover:shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.25),0_16px_40px_rgba(168,85,247,0.28)] hover:-translate-y-1 transform-gpu before:absolute before:inset-x-0 before:top-0 before:h-[45%] before:bg-gradient-to-b before:from-white/40 before:to-transparent dark:before:from-white/[0.06] before:rounded-t-2xl sm:before:rounded-t-3xl before:pointer-events-none after:absolute after:inset-0 after:rounded-2xl sm:after:rounded-3xl after:bg-gradient-to-tr after:from-purple-500/[0.02] after:via-transparent after:to-blue-500/[0.03] dark:after:from-purple-500/[0.05] dark:after:to-blue-500/[0.05] after:pointer-events-none">
             <div className="relative z-10">
               <h3 className="text-xs sm:text-base font-semibold text-gray-900 dark:text-white tracking-tight">
-                Full-Stack ecosystem
+                Web development
               </h3>
               <p className="mt-0.5 sm:mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-zinc-400 leading-snug sm:leading-relaxed">
-                Fluid, interactive responsive UI with React 19 & Tailwind.
+                Responsive interfaces with React and Tailwind CSS.
               </p>
             </div>
             <StackPills3D />
@@ -607,19 +606,21 @@ export default function SkillsGrid() {
 
         {/* ─── EXPANDABLE FULL SKILLS DIRECTORY WITH SEARCH ────────────────── */}
         <div className="mt-14 pt-10 border-t border-gray-200/80 dark:border-white/10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-center text-center sm:text-left justify-between gap-4 mb-6">
             <div>
               <h4 className="text-base font-semibold text-gray-900 dark:text-white">
-                Detailed Technical Competency Directory
+                All skills
               </h4>
               <p className="text-xs text-gray-500 dark:text-zinc-400">
-                Explore all 60+ categorized languages, frameworks, and tools.
+                Languages, frameworks and tools by category.
               </p>
             </div>
 
             <button
+              aria-expanded={showFullDirectory}
+              aria-controls={showFullDirectory ? "skills-directory" : undefined}
               onClick={() => setShowFullDirectory(!showFullDirectory)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-white/5 hover:bg-gray-50 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-700 dark:text-zinc-300 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-sm"
+              className="inline-flex items-center min-h-11 gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-white/5 hover:bg-gray-50 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-700 dark:text-zinc-300 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-sm"
             >
               <span>{showFullDirectory ? "Collapse Directory" : "Browse All Skills & Levels"}</span>
               {showFullDirectory ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -631,6 +632,7 @@ export default function SkillsGrid() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               transition={{ duration: 0.3 }}
+              id="skills-directory"
               className="space-y-6"
             >
               {/* Search bar */}
@@ -638,45 +640,47 @@ export default function SkillsGrid() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-zinc-400 w-4 h-4" />
                 <input
                   type="text"
-                  placeholder="Search skills (e.g. React, Python, AWS, RAG)..."
+                  aria-label="Search skills"
+                  placeholder="Search skills, categories or levels"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-11 pr-4 py-2.5 text-xs rounded-2xl bg-white dark:bg-zinc-900/90 border border-gray-200 dark:border-zinc-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-500/40 shadow-xs"
                 />
               </div>
 
-              {/* Categorized chips */}
+              {matchingTools.length > 0 && (
+                <div className="mx-auto max-w-lg">
+                  <h5 className="mb-2 text-sm font-semibold text-purple-700 dark:text-purple-300">Development tools</h5>
+                  <TechIconGrid items={matchingTools} />
+                </div>
+              )}
+              {!searchedCategories.length && !matchingTools.length && (
+                <p role="status" className="text-center text-sm text-gray-600 dark:text-gray-400">
+                  No matching skills. Try a different search.
+                </p>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {searchedCategories.map((category) => (
                   <div
                     key={category.title}
                     className="rounded-3xl bg-gradient-to-b from-white/70 via-white/40 to-purple-500/[0.02] dark:from-white/[0.06] dark:via-[#141525]/50 dark:to-[#0f101c]/70 border border-white/80 dark:border-white/10 p-5 flex flex-col gap-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
                   >
-                    <h5 className="text-xs font-semibold text-purple-700 dark:text-purple-300 uppercase tracking-wider flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-500 dark:bg-purple-400" />
+                    <h5 className="text-sm font-semibold text-purple-700 dark:text-purple-300">
                       {category.title}
                     </h5>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {category.skills.map((skill) => (
-                        <span
-                          key={skill.name}
-                          className="inline-flex items-center gap-1.5 text-[10px] bg-white/60 dark:bg-white/5 border border-white/70 dark:border-white/10 text-gray-800 dark:text-zinc-200 px-2.5 py-1 rounded-xl font-medium shadow-xs"
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                              skill.level === "Expert"
-                                ? "bg-emerald-500 dark:bg-emerald-400"
-                                : skill.level === "Advanced"
-                                ? "bg-blue-500 dark:bg-blue-400"
-                                : "bg-amber-400/60 dark:bg-amber-300/50"
-                            }`}
-                          />
-                          {skill.name}
-                          <span className="text-[8px] text-gray-500 dark:text-zinc-500">({skill.experience})</span>
-                        </span>
+                    <ul className="divide-y divide-gray-200/80 dark:divide-white/10">
+                      {category.skills.map(skill => (
+                        <li key={skill.name} className="grid gap-1.5 py-3 last:pb-0">
+                          <span className="text-xs font-medium leading-relaxed text-gray-900 dark:text-zinc-100 [overflow-wrap:anywhere]">
+                            {skill.name}
+                          </span>
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span className="text-purple-700 dark:text-purple-300">{skill.level}</span>
+                            <span className="text-gray-600 dark:text-zinc-400 tabular-nums">{skill.experience}</span>
+                          </div>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 ))}
               </div>

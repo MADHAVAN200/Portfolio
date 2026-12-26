@@ -45,7 +45,7 @@ export default function AboutAndEducation() {
           {/* Section title */}
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white font-display">
-              Systems Engineer & AI Specialist
+              About me
             </h2>
           </div>
  
@@ -76,10 +76,10 @@ export default function AboutAndEducation() {
                     </div>
                     <div>
                       <h4 className="text-xs font-semibold text-gray-900 dark:text-white tracking-wide font-sans">
-                        My Mission
+                        What I build
                       </h4>
                       <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-                        To build production-grade Generative AI pipelines, engineer scalable enterprise automation workflows, and design high-performance data systems that unlock real-world value.
+                        Tools that turn bank statements and invoices into accounting entries people can check.
                       </p>
                     </div>
                   </div>
@@ -90,10 +90,10 @@ export default function AboutAndEducation() {
                     </div>
                     <div>
                       <h4 className="text-xs font-semibold text-gray-900 dark:text-white tracking-wide font-sans">
-                        Visions & Values
+                        How I work
                       </h4>
                       <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-                        Prioritize analytical integrity, optimize human-centric UX surfaces, and commit to engineering robust architectures that scale effortlessly.
+                        I work with clients from the first sketch through deployment.
                       </p>
                     </div>
                   </div>
@@ -114,29 +114,29 @@ export default function AboutAndEducation() {
                   <Shield className="w-32 h-32 sm:w-40 sm:h-40" />
                 </div>
                 <h4 className="text-xs font-sans font-semibold tracking-wide text-blue-600 dark:text-blue-400 mb-1.5 sm:mb-2">
-                  Leadership Philosophy
+                  Design at GDG Mumbai
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed font-sans font-light">
-                  "True craftsmanship in technical leadership is born from bridging rigorous computer-science foundations with a strategic understanding of organizational objectives." My intent is guiding engineering divisions that embrace failure as research data.
+                  My team created branding and event materials for more than ten community events and campaigns.
                 </p>
               </div>
  
               <div className="p-4 sm:p-6 rounded-xl bg-gray-50 dark:bg-zinc-900/60 border border-gray-150 dark:border-zinc-800 shadow-sm flex-1 flex flex-col justify-center">
                 <h4 className="text-xs font-sans font-semibold tracking-wide text-indigo-600 dark:text-indigo-400 mb-2 sm:mb-3">
-                  Strategic Goals
+                  What I’m working on
                 </h4>
                 <div className="space-y-2 sm:space-y-2.5 text-xs text-gray-600 dark:text-gray-400">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 shrink-0 shadow-sm" />
-                    <span>Deploy robust Generative AI & RAG systems into production</span>
+                    <span>Search across project documents</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 shrink-0" />
-                    <span>Optimize model inference times and machine learning pipelines</span>
+                    <span>Faster responses from language models</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 shrink-0" />
-                    <span>Engineer scalable enterprise ERP and workflow automation tools</span>
+                    <span>Accounting and construction workflows</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 shrink-0" />
@@ -195,7 +195,7 @@ export default function AboutAndEducation() {
               Education
             </h2>
             <p className="mt-2 sm:mt-3 text-xs sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto font-normal">
-              Rigorous theoretical training in machine learning systems, deep neural nets, and cloud engineering topologies.
+              My coursework focused on deep learning, data analysis and cloud computing.
             </p>
           </div>
 

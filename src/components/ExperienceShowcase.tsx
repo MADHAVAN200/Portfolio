@@ -1,3 +1,4 @@
+import Dropdown from "./Dropdown";
 import React, { useState } from "react";
 import { internships } from "../data";
 import {
@@ -74,23 +75,31 @@ export default function ExperienceShowcase() {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 md:mb-12">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white font-display">
-            Enterprise Experience
+            Experience
           </h2>
           <p className="mt-2 sm:mt-3 text-xs sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto font-normal">
-            Formulating context-aware generative AI pipelines, optimizing cloud infrastructure topologies, and shipping scalable full-stack applications.
+            I’ve worked on language models for universities and tools for managing cloud costs.
           </p>
         </div>
 
         {/* Master Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start w-full max-w-full">
           
-          {/* Left Vertical Tab Selection */}
+          <Dropdown
+            label="Experience"
+            className="lg:hidden w-full border-blue-500/40 shadow-sm font-semibold"
+            options={internships.map((job, index) => ({
+              label: job.company, detail: job.duration, value: String(index),
+            }))}
+            value={String(activeInternship)}
+            onChange={value => setActiveInternship(Number(value))}
+          />
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="lg:col-span-4 flex flex-row lg:flex-col gap-2 sm:gap-2.5 overflow-x-auto pb-2.5 sm:pb-4 lg:pb-0 scrollbar-none max-w-full touch-pan-x"
+            className="hidden lg:col-span-4 lg:flex flex-col gap-2.5 min-w-0"
           >
             {internships.map((internship, idx) => {
               const isActive = activeInternship === idx;
@@ -98,7 +107,7 @@ export default function ExperienceShowcase() {
                 <button
                   key={idx}
                   onClick={() => setActiveInternship(idx)}
-                  className={`flex-none min-w-[200px] xs:min-w-[220px] sm:min-w-[240px] lg:min-w-0 lg:w-full text-left p-2.5 sm:p-3.5 lg:p-4 rounded-xl border transition-all duration-200 cursor-pointer outline-hidden relative ${
+                  className={`flex-none min-w-0 w-full text-left p-2.5 sm:p-3.5 lg:p-4 rounded-xl border transition-all duration-200 cursor-pointer outline-hidden relative ${
                     isActive
                       ? "bg-white dark:bg-zinc-950 border-blue-500/40 dark:border-blue-500/30 shadow-md"
                       : "bg-transparent border-transparent hover:bg-white/40 dark:hover:bg-zinc-900/40 text-gray-500"
@@ -118,7 +127,7 @@ export default function ExperienceShowcase() {
                       <span className="block text-[9px] sm:text-[10px] font-sans font-medium tracking-wider text-gray-400 dark:text-gray-500 uppercase">
                         {internship.duration}
                       </span>
-                      <p className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mt-0.5 truncate">
+                      <p className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mt-0.5 min-w-0 [overflow-wrap:anywhere]">
                         {internship.company}
                       </p>
                     </div>
@@ -176,7 +185,7 @@ export default function ExperienceShowcase() {
                     {/* Executive Summary */}
                     <div className="relative p-3.5 sm:p-4 rounded-xl bg-gradient-to-br from-blue-500/[0.03] to-indigo-500/[0.01] dark:from-blue-500/[0.015] dark:to-transparent border border-blue-500/10">
                       <h4 className="text-[9px] sm:text-[10px] font-semibold font-sans text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1 sm:mb-1.5">
-                        Core Objective & Mandate
+                        My role
                       </h4>
                       <p className="text-xs text-gray-600 dark:text-zinc-300 leading-relaxed font-sans italic">
                         "{internships[activeInternship].summary}"
@@ -186,7 +195,7 @@ export default function ExperienceShowcase() {
                     {/* Technologies Capsule Matrix */}
                     <div>
                       <h4 className="text-[9px] sm:text-[10px] font-semibold font-sans text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-2 sm:mb-2.5">
-                        Technical Stack Leveraged
+                        Tools
                       </h4>
                       <div className="flex flex-wrap gap-1.5">
                         {internships[activeInternship].technologies.map((tech) => (
@@ -218,9 +227,9 @@ export default function ExperienceShowcase() {
                                 rel="noopener noreferrer"
                                 className="flex items-center justify-between p-2 sm:p-2.5 rounded-lg bg-blue-500/[0.02] dark:bg-blue-500/[0.01] hover:bg-blue-500/10 dark:hover:bg-blue-500/10 border border-blue-500/10 hover:border-blue-500/25 transition-all text-xs text-blue-600 dark:text-blue-400 font-medium group"
                               >
-                                <span className="flex items-center gap-2 truncate">
+                                <span className="flex items-center gap-2 min-w-0 [overflow-wrap:anywhere]">
                                   <Icon className="w-3.5 h-3.5 text-blue-500 shrink-0 group-hover:scale-110 transition-transform" />
-                                  <span className="truncate">{link.label}</span>
+                                  <span className="min-w-0 [overflow-wrap:anywhere]">{link.label}</span>
                                 </span>
                                 <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity shrink-0 ml-2" />
                               </a>
@@ -237,18 +246,18 @@ export default function ExperienceShowcase() {
                     {/* Key Business & KPI Metrics */}
                     <div>
                       <h4 className="text-[9px] sm:text-[10px] font-semibold font-sans text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-2.5 sm:mb-3.5">
-                        Measurable Quantified Performance
+                        Results
                       </h4>
                       <div className="grid grid-cols-3 gap-2 sm:gap-3">
                         {Object.entries(internships[activeInternship].metrics).map(([key, val]) => (
                           <div
                             key={key}
-                            className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-gray-50/70 dark:bg-zinc-950/60 border border-gray-150 dark:border-zinc-800 text-center hover:border-blue-500/15 transition-all animate-fade-in"
+                            className="min-w-0 p-1.5 sm:p-3 rounded-lg sm:rounded-xl bg-gray-50/70 dark:bg-zinc-950/60 border border-gray-150 dark:border-zinc-800 text-center hover:border-blue-500/15 transition-all animate-fade-in"
                           >
-                            <span className="block text-sm sm:text-lg lg:text-xl font-bold text-blue-600 dark:text-blue-400 font-display tracking-tight whitespace-nowrap">
+                            <span className="block text-sm sm:text-lg lg:text-xl font-bold text-blue-600 dark:text-blue-400 font-display tracking-tight [overflow-wrap:anywhere]">
                               {val}
                             </span>
-                            <span className="block text-[7.5px] sm:text-[9px] font-medium uppercase tracking-wide text-gray-500 dark:text-zinc-500 mt-0.5 sm:mt-1 font-mono break-words leading-tight">
+                            <span className="block text-[8px] sm:text-[9px] font-medium uppercase tracking-wide text-gray-500 dark:text-zinc-500 mt-0.5 sm:mt-1 font-mono [overflow-wrap:anywhere] leading-tight">
                               {key.replace(/_/g, " ")}
                             </span>
                           </div>
@@ -259,7 +268,7 @@ export default function ExperienceShowcase() {
                     {/* Accomplishments list details */}
                     <div className="space-y-3">
                       <h4 className="text-[10px] font-semibold font-sans text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
-                        Core Implementations & Deliverables
+                        What I built
                       </h4>
                       <div className="grid grid-cols-1 gap-3">
                         {internships[activeInternship].details.map((detail, dIdx) => (
