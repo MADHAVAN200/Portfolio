@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 
 interface CosmicPlanetaryHeroProps {
   scrollToElement: (id: string) => void;
@@ -243,45 +241,25 @@ export default function CosmicPlanetaryHero({ scrollToElement }: CosmicPlanetary
           <div className="absolute inset-0 -m-4 sm:-m-8 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(250,250,250,0.7)_0%,transparent_75%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(5,5,8,0.75)_0%,transparent_75%)] pointer-events-none -z-1" />
 
           {/* Large Commanding Display Headline */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="space-y-1 pointer-events-auto"
-          >
-            <h1 className="text-3xl xs:text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-gray-950 dark:text-white font-display leading-[1.04] drop-shadow-xs dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
-              Design systems
-              <br />
-              <span className="bg-gradient-to-r from-gray-950 via-gray-700 to-gray-400 dark:from-white dark:via-zinc-300 dark:to-zinc-500 bg-clip-text text-transparent">
-                from the future.
-              </span>
+          <div className="hero-title space-y-1 pointer-events-auto">
+            <h1 className="text-[clamp(1.65rem,8.6vw,6rem)] font-black tracking-tight text-gray-950 dark:text-white font-display leading-[1.04] drop-shadow-xs dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+              Madhavan Nadar
             </h1>
-          </motion.div>
+          </div>
 
           {/* Subtitle Statement */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.45, delay: 0.25 }}
-            className="text-xs sm:text-base lg:text-lg text-gray-700 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed font-normal pointer-events-auto drop-shadow-2xs"
-          >
-            Unleash your potential with Madhavan&apos;s AI-powered autonomous systems, multi-agent pipelines, and scalable enterprise architectures.
-          </motion.p>
+          <p className="hero-summary text-sm sm:text-base lg:text-lg text-gray-700 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed font-normal pointer-events-auto drop-shadow-2xs">
+            I’m an AI engineer in Mumbai. I build software that helps people reconcile invoices, forecast demand and search construction records.
+          </p>
 
           {/* Call-to-Action Pill Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.35 }}
-            className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-0.5 sm:pt-1 pointer-events-auto"
-          >
+          <div className="hero-actions flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-0.5 sm:pt-1 pointer-events-auto">
             {/* Primary Diagram-Style Pill Button */}
             <button
               onClick={() => scrollToElement("projects")}
               className="px-4.5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gray-950 hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-gray-950 text-xs sm:text-sm font-bold shadow-lg hover:shadow-2xl transition-all flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 duration-200"
             >
-              <span>Explore the future</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              View projects
             </button>
 
             {/* Secondary Contact Pill */}
@@ -289,41 +267,20 @@ export default function CosmicPlanetaryHero({ scrollToElement }: CosmicPlanetary
               onClick={() => scrollToElement("contact")}
               className="px-4.5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-gray-250 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] hover:bg-gray-100 dark:hover:bg-white/[0.08] text-gray-900 dark:text-white text-xs sm:text-sm font-semibold backdrop-blur-md shadow-xs transition-all cursor-pointer hover:scale-105 active:scale-95 duration-200"
             >
-              Contact Me
+              Contact me
             </button>
-          </motion.div>
+          </div>
 
           {/* Hover Toast for Planets */}
           <div className="h-6 sm:h-7 flex items-center justify-center pointer-events-none pt-1 sm:pt-2">
             {activePlanetTip && (
-              <motion.div
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#13141f]/95 border border-gray-200 dark:border-white/10 backdrop-blur-md text-[10px] sm:text-[11px] font-semibold text-gray-800 dark:text-zinc-200 shadow-lg flex items-center gap-1.5 sm:gap-2"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping" />
+              <div className="hero-tip px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#13141f]/95 border border-gray-200 dark:border-white/10 backdrop-blur-md text-[10px] sm:text-[11px] font-semibold text-gray-800 dark:text-zinc-200 shadow-lg flex items-center gap-1.5 sm:gap-2">
                 <span>{activePlanetTip}</span>
-              </motion.div>
+              </div>
             )}
           </div>
         </div>
 
-        {/* ── 4. Stats Pills Bar (Bottom Anchor of Hero Centerpiece) ─────────── */}
-        <div className="relative z-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 md:gap-4 pt-6 sm:pt-10 md:pt-14 text-xs text-gray-600 dark:text-zinc-400 w-full max-w-full px-2">
-          <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/70 dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/5 backdrop-blur-xs shadow-2xs">
-            <span className="font-bold text-gray-950 dark:text-white text-[11px] sm:text-xs">70%</span>
-            <span className="text-[10px] sm:text-[11px] text-gray-500 dark:text-zinc-400">Workflow Automation</span>
-          </div>
-          <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/70 dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/5 backdrop-blur-xs shadow-2xs">
-            <span className="font-bold text-gray-950 dark:text-white text-[11px] sm:text-xs">8+</span>
-            <span className="text-[10px] sm:text-[11px] text-gray-500 dark:text-zinc-400">Production Systems</span>
-          </div>
-          <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/70 dark:bg-white/[0.04] border border-gray-200/80 dark:border-white/5 backdrop-blur-xs shadow-2xs">
-            <span className="font-bold text-gray-950 dark:text-white text-[11px] sm:text-xs">Top 5</span>
-            <span className="text-[10px] sm:text-[11px] text-gray-500 dark:text-zinc-400">Smart India Hackathon</span>
-          </div>
-        </div>
       </div>
 
       {/* ── Seamless Bottom Transition Blend (Merges Hero into About) ── */}

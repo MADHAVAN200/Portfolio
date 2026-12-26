@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import MobileView from "./MobileView";
 import TabletView from "./TabletView";
-import { mobileItems, navItems, type NavigationProps } from "./navigation";
+import { mobileItems, type NavigationProps } from "./navigation";
 
 export default function Navbar(props: NavigationProps) {
   const [mobile, setMobile] = useState(() => window.innerWidth < 768);
@@ -17,8 +17,14 @@ export default function Navbar(props: NavigationProps) {
   }, []);
 
   useEffect(() => {
-    const items = mobile ? mobileItems : navItems;
+    // Include sections without desktop links so Skills does not stay highlighted below it.
+    const items = mobileItems;
     const handleScroll = () => {
+      if (window.scrollY === 0) {
+        setScrolled(false);
+        setActiveSection("hero");
+        return;
+      }
       setScrolled(window.scrollY > 20);
       for (let i = items.length - 1; i >= 0; i--) {
         const section = document.getElementById(items[i].id);
