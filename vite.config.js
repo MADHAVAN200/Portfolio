@@ -17,18 +17,8 @@ function portfolioAssets() {
         this.emitFile({ type: 'asset', fileName: 'assets/' + name + '-64.png', source });
       }
     },
-    transformIndexHtml(html, { bundle }) {
-      // Begin fetching the main view with the entry script, before React mounts.
-      const view = Object.values(bundle).find(chunk => chunk.type === 'chunk' && chunk.name === 'DesktopView');
-      const tags = view ? [view.fileName, ...view.imports]
-        .filter(file => !html.includes('/' + file))
-        .map(file => ({
-          tag: 'link',
-          attrs: { rel: 'modulepreload', crossorigin: '', href: '/' + file },
-          injectTo: 'head',
-        })) : [];
-      const page = html.replace(/\/(favicon-(?:black|transparent))\.png\?v=2/g, '/assets/$1-64.png');
-      return { html: page, tags };
+    transformIndexHtml(html) {
+      return html.replace(/\/(favicon-(?:black|transparent))\.png\?v=2/g, '/assets/$1-64.png');
     },
   };
 }

@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import React, { useState, useEffect } from "react";
-import { projects, ProjectItem } from "../data";
+import { projects } from "../data";
 import {
   Github,
   Globe,
@@ -142,7 +142,7 @@ export default function ProjectShowcase() {
             Projects
           </h2>
           <p className="mt-2 sm:mt-3 text-xs sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed font-normal">
-            Each project includes a full video walkthrough and a detailed case study. Click any card to explore.
+            Open a project to see how it works and what I built.
           </p>
         </div>
 
@@ -178,14 +178,14 @@ export default function ProjectShowcase() {
                   }`}
               >
                 {/* Card Body & Details */}
-                <div className="p-5 sm:p-6 md:p-7 flex-1 flex flex-col justify-between space-y-3.5 sm:space-y-4">
+                <div className="p-4 min-[360px]:p-5 sm:p-6 md:p-7 flex-1 flex flex-col justify-between space-y-3.5 sm:space-y-4">
                   <div className="space-y-1.5 sm:space-y-2">
                     <h3
                       className="text-base sm:text-lg lg:text-xl font-semibold text-gray-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors font-display leading-snug"
                     >
                       {project.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed font-sans line-clamp-3">
+                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed font-sans lg:line-clamp-3 [overflow-wrap:anywhere]">
                       {project.description}
                     </p>
                   </div>
@@ -212,12 +212,12 @@ export default function ProjectShowcase() {
                     {Object.entries(project.stats).slice(0, 3).map(([key, val]) => (
                       <div
                         key={key}
-                        className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-gray-50/80 dark:bg-zinc-950/70 border border-gray-150 dark:border-zinc-800 text-center flex flex-col justify-center min-w-0"
+                        className="px-1 py-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-gray-50/80 dark:bg-zinc-950/70 border border-gray-150 dark:border-zinc-800 text-center flex flex-col justify-center min-w-0"
                       >
-                        <span className="block text-xs sm:text-sm md:text-base font-bold text-blue-600 dark:text-blue-400 leading-tight whitespace-pre-line truncate">
+                        <span className="block text-xs sm:text-sm md:text-base font-bold text-blue-600 dark:text-blue-400 leading-tight whitespace-pre-line [overflow-wrap:anywhere]">
                           {String(val)}
                         </span>
-                        <span className="block text-[7px] sm:text-[8px] md:text-[9px] uppercase font-poppins font-normal tracking-wider text-gray-500 dark:text-zinc-400 mt-0.5 sm:mt-1 truncate">
+                        <span className="block text-[9px] sm:text-[8px] md:text-[9px] capitalize sm:uppercase font-poppins font-normal sm:tracking-wider text-gray-500 dark:text-zinc-400 mt-0.5 sm:mt-1 [overflow-wrap:anywhere]">
                           {key.replace(/_/g, " ")}
                         </span>
                       </div>
@@ -239,7 +239,7 @@ export default function ProjectShowcase() {
                     </button>
 
                     {/* External links */}
-                    <div className="flex items-center gap-1.5 sm:gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
 
                       {project.link && (
                         <a

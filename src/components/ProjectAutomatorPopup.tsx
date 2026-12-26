@@ -1,5 +1,7 @@
 import React, { useRef } from "react";
-import { ProjectItem } from "../data";
+import type { ProjectSummary } from "../data";
+import { projectDetails, type ProjectDetails } from "../projectDetails";
+
 import {
   Github,
   Globe,
@@ -11,6 +13,8 @@ import {
   Search,
 } from "lucide-react";
 import { motion } from "motion/react";
+
+type ProjectItem = ProjectSummary & ProjectDetails;
 
 // ─── Authentic Vector Brand SVGs for 3x3 Tactile App Tiles ───────────────────
 function TechBrandSVG({ name, className = "w-6 h-6" }: { name: string; className?: string }) {
@@ -368,12 +372,13 @@ function getProjectBentoData(project: ProjectItem): ProjectBentoData {
 
 // ─── Main Project Automator Popup Component ───────────────────────────────────
 export default function ProjectAutomatorPopup({
-  project,
+  project: summary,
   onClose,
 }: {
-  project: ProjectItem;
+  project: ProjectSummary;
   onClose: () => void;
 }) {
+  const project: ProjectItem = { ...summary, ...projectDetails[summary.slug] };
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const techArchRef = useRef<HTMLDivElement | null>(null);
 
@@ -443,7 +448,7 @@ export default function ProjectAutomatorPopup({
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ type: "spring", damping: 30, stiffness: 280 }}
-        className="w-full max-w-full lg:max-w-4xl xl:max-w-5xl h-screen bg-white dark:bg-[#0c0d14] text-gray-900 dark:text-white border-l border-gray-200 dark:border-white/10 shadow-2xl dark:shadow-[0_0_90px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col relative transition-colors duration-200"
+        className="w-full max-w-full lg:max-w-4xl xl:max-w-5xl h-dvh bg-white dark:bg-[#0c0d14] text-gray-900 dark:text-white border-l border-gray-200 dark:border-white/10 shadow-2xl dark:shadow-[0_0_90px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col relative transition-colors duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Dot Matrix Background for both Light and Dark themes */}
@@ -509,7 +514,7 @@ export default function ProjectAutomatorPopup({
         {/* ── Scrollable Body with Exact Automator Bento Layout ─────────────── */}
         <div
           ref={scrollContainerRef}
-          className="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1 relative z-10 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-zinc-800"
+          className="p-4 sm:p-6 min-h-0 [overflow-wrap:anywhere] overflow-y-auto space-y-6 flex-1 relative z-10 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-zinc-800"
         >
           {/* Header Title & Description (Full text, no ellipsis) */}
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto space-y-2 pt-1">
@@ -522,15 +527,15 @@ export default function ProjectAutomatorPopup({
             </p>
 
             {/* Capsule Link */}
-            <div className="pt-1 flex flex-wrap items-center justify-center gap-2">
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-2 max-w-full">
               <a
                 href={project.liveLink || project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white dark:bg-[#161722] border border-gray-200 dark:border-white/10 shadow-xs text-xs font-medium text-gray-800 dark:text-zinc-200 hover:border-blue-500/50 hover:scale-102 transition-all duration-200 group"
+                className="inline-flex max-w-full items-center gap-1.5 px-3.5 py-1 rounded-full bg-white dark:bg-[#161722] border border-gray-200 dark:border-white/10 shadow-xs text-xs font-medium text-gray-800 dark:text-zinc-200 hover:border-blue-500/50 hover:scale-102 transition-all duration-200 group"
               >
                 <Globe className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                <span className="text-gray-900 dark:text-white font-medium">{domainString}</span>
+                <span className="min-w-0 text-gray-900 dark:text-white font-medium">{domainString}</span>
                 <ExternalLink className="w-3 h-3 text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
               </a>
 
@@ -556,7 +561,7 @@ export default function ProjectAutomatorPopup({
                   preload="metadata"
                   className="w-full h-full object-contain"
                 />
-                <div className="absolute top-3 left-3 pointer-events-none flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] text-white font-medium shadow-md">
+                <div className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] pointer-events-none flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] text-white font-medium shadow-md">
                   <Play className="w-3 h-3 fill-current text-blue-400" />
                   <span>Full Demo & Architecture Walkthrough</span>
                 </div>
@@ -587,17 +592,17 @@ export default function ProjectAutomatorPopup({
                   {/* Preview Item 1: Yellow/Amber Card */}
                   <div className="rounded-lg bg-white dark:bg-[#1a1b27] border border-amber-200/70 dark:border-white/[0.08] p-2.5 flex flex-col justify-between shadow-xs h-full min-w-0 overflow-hidden transition-colors duration-200">
                     {/* Upper thumbnail container with fixed height for 100% precision alignment */}
-                    <div className="h-24 sm:h-26 rounded-md bg-gradient-to-tr from-amber-50 to-orange-50/70 dark:from-amber-500/20 dark:via-orange-500/15 dark:to-yellow-500/10 border border-amber-300/40 dark:border-amber-500/25 flex flex-col justify-between p-2 min-w-0 overflow-hidden">
+                    <div className="min-h-24 sm:min-h-26 rounded-md bg-gradient-to-tr from-amber-50 to-orange-50/70 dark:from-amber-500/20 dark:via-orange-500/15 dark:to-yellow-500/10 border border-amber-300/40 dark:border-amber-500/25 flex flex-col justify-between p-2 min-w-0 overflow-hidden">
                       <div className="flex items-center justify-between min-w-0">
-                        <span className="text-[7.5px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 uppercase tracking-wider truncate max-w-full block">
+                        <span className="text-[7.5px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 uppercase tracking-wider [overflow-wrap:anywhere] max-w-full block">
                           {bentoData.card1.yellow.tag}
                         </span>
                       </div>
                       <div className="text-center my-auto py-0.5 px-0.5 min-w-0 w-full overflow-hidden">
-                        <span className="text-sm sm:text-[15px] font-black text-gray-950 dark:text-white block leading-tight truncate">
+                        <span className="text-sm sm:text-[15px] font-black text-gray-950 dark:text-white block leading-tight [overflow-wrap:anywhere]">
                           {bentoData.card1.yellow.metric}
                         </span>
-                        <span className="text-[8px] sm:text-[8.5px] text-amber-900/80 dark:text-zinc-300 block mt-0.5 leading-tight truncate">
+                        <span className="text-[8px] sm:text-[8.5px] text-amber-900/80 dark:text-zinc-300 block mt-0.5 leading-tight [overflow-wrap:anywhere]">
                           {bentoData.card1.yellow.sub}
                         </span>
                       </div>
@@ -609,15 +614,15 @@ export default function ProjectAutomatorPopup({
                     {/* Lower info area with matched lines and heights */}
                     <div className="pt-2 flex flex-col justify-between flex-1 min-w-0">
                       <div className="min-w-0">
-                        <div className="text-[10px] sm:text-[10.5px] font-bold text-gray-950 dark:text-white leading-snug line-clamp-2" title={bentoData.card1.yellow.title}>
+                        <div className="text-[10px] sm:text-[10.5px] font-bold text-gray-950 dark:text-white leading-snug" title={bentoData.card1.yellow.title}>
                           {bentoData.card1.yellow.title}
                         </div>
-                        <div className="text-[9px] font-semibold text-gray-500 dark:text-zinc-400 mt-0.5 line-clamp-1" title={bentoData.card1.yellow.value}>
+                        <div className="text-[9px] font-semibold text-gray-500 dark:text-zinc-400 mt-0.5" title={bentoData.card1.yellow.value}>
                           {bentoData.card1.yellow.value}
                         </div>
                       </div>
                       <div className="mt-1.5 min-w-0">
-                        <span className="inline-block text-[8px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-white/10 dark:text-zinc-300 truncate max-w-full">
+                        <span className="inline-block text-[8px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-white/10 dark:text-zinc-300 [overflow-wrap:anywhere] max-w-full">
                           {bentoData.card1.yellow.status}
                         </span>
                       </div>
@@ -627,17 +632,17 @@ export default function ProjectAutomatorPopup({
                   {/* Preview Item 2: Blue/Cyan Card */}
                   <div className="rounded-lg bg-white dark:bg-[#1a1b27] border border-blue-200/70 dark:border-white/[0.08] p-2.5 flex flex-col justify-between shadow-xs h-full min-w-0 overflow-hidden transition-colors duration-200">
                     {/* Upper thumbnail container with matched fixed height */}
-                    <div className="h-24 sm:h-26 rounded-md bg-gradient-to-tr from-blue-50 to-cyan-50/70 dark:from-blue-500/20 dark:via-indigo-500/15 dark:to-cyan-500/10 border border-blue-300/40 dark:border-blue-500/25 flex flex-col justify-between p-2 min-w-0 overflow-hidden">
+                    <div className="min-h-24 sm:min-h-26 rounded-md bg-gradient-to-tr from-blue-50 to-cyan-50/70 dark:from-blue-500/20 dark:via-indigo-500/15 dark:to-cyan-500/10 border border-blue-300/40 dark:border-blue-500/25 flex flex-col justify-between p-2 min-w-0 overflow-hidden">
                       <div className="flex items-center justify-between min-w-0">
-                        <span className="text-[7.5px] font-bold px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300 uppercase tracking-wider truncate max-w-full block">
+                        <span className="text-[7.5px] font-bold px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300 uppercase tracking-wider [overflow-wrap:anywhere] max-w-full block">
                           {bentoData.card1.blue.tag}
                         </span>
                       </div>
                       <div className="text-center my-auto py-0.5 px-0.5 min-w-0 w-full overflow-hidden">
-                        <span className="text-sm sm:text-[15px] font-black text-gray-950 dark:text-white block leading-tight truncate">
+                        <span className="text-sm sm:text-[15px] font-black text-gray-950 dark:text-white block leading-tight [overflow-wrap:anywhere]">
                           {bentoData.card1.blue.metric}
                         </span>
-                        <span className="text-[8px] sm:text-[8.5px] text-blue-900/80 dark:text-zinc-300 block mt-0.5 leading-tight truncate">
+                        <span className="text-[8px] sm:text-[8.5px] text-blue-900/80 dark:text-zinc-300 block mt-0.5 leading-tight [overflow-wrap:anywhere]">
                           {bentoData.card1.blue.sub}
                         </span>
                       </div>
@@ -649,15 +654,15 @@ export default function ProjectAutomatorPopup({
                     {/* Lower info area with matched lines and heights */}
                     <div className="pt-2 flex flex-col justify-between flex-1 min-w-0">
                       <div className="min-w-0">
-                        <div className="text-[10px] sm:text-[10.5px] font-bold text-gray-950 dark:text-white leading-snug line-clamp-2" title={bentoData.card1.blue.title}>
+                        <div className="text-[10px] sm:text-[10.5px] font-bold text-gray-950 dark:text-white leading-snug" title={bentoData.card1.blue.title}>
                           {bentoData.card1.blue.title}
                         </div>
-                        <div className="text-[9px] font-semibold text-gray-500 dark:text-zinc-400 mt-0.5 line-clamp-1" title={bentoData.card1.blue.value}>
+                        <div className="text-[9px] font-semibold text-gray-500 dark:text-zinc-400 mt-0.5" title={bentoData.card1.blue.value}>
                           {bentoData.card1.blue.value}
                         </div>
                       </div>
                       <div className="mt-1.5 min-w-0">
-                        <span className="inline-block text-[8px] font-semibold px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-white/10 dark:text-zinc-300 truncate max-w-full">
+                        <span className="inline-block text-[8px] font-semibold px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-white/10 dark:text-zinc-300 [overflow-wrap:anywhere] max-w-full">
                           {bentoData.card1.blue.status}
                         </span>
                       </div>
@@ -1025,7 +1030,7 @@ export default function ProjectAutomatorPopup({
         </div>
 
         {/* ── Compact Sticky Bottom Bar (NO CLOSE BUTTON) ────────────────────── */}
-        <div className="px-4 sm:px-6 py-3 border-t border-gray-200 dark:border-white/10 bg-white/95 dark:bg-[#0c0d14]/95 backdrop-blur-xl flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 z-30 transition-colors duration-200">
+        <div className="px-4 sm:px-6 py-3 max-h-[28dvh] overflow-y-auto [overflow-wrap:anywhere] border-t border-gray-200 dark:border-white/10 bg-white/95 dark:bg-[#0c0d14]/95 backdrop-blur-xl flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 z-30 transition-colors duration-200">
           <div className="flex flex-wrap items-center gap-1.5 max-w-xl">
             {project.tech.map((t) => (
               <span
